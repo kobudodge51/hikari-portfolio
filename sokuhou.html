@@ -134,10 +134,14 @@ h2 em{font-style:normal;font-family:var(--display);font-size:1.55rem;letter-spac
 .tags span{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,210,63,.45);font-family:var(--head);font-weight:700;font-size:.86rem}
 
 /* works */
-.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.works a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-radius:12px;text-decoration:none;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);font-family:var(--head);font-weight:900;font-size:.9rem;transition:border-color .25s,background .25s}
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.works a,.works span{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;min-height:34px;border-radius:9px;text-decoration:none;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);font-family:var(--head);font-weight:700;font-size:.8rem;line-height:1.3;transition:border-color .25s,background .25s}
 .works a:hover{border-color:var(--y2);background:rgba(255,210,63,.08)}
 .works a i{font-style:normal;color:var(--y2)}
+.works span{color:var(--muted);border-style:dashed}
+.works span i{font-style:normal;font-size:.68rem;white-space:nowrap}
+.total{display:inline-flex;align-items:baseline;gap:2px;margin-left:auto;padding:2px 12px;border-radius:999px;font-family:var(--head);font-weight:900;font-size:.8rem;color:var(--navy);background:linear-gradient(100deg,var(--y1),var(--y2) 55%,var(--y3))}
+.total b{font-family:var(--display);font-size:1.25rem;line-height:1}
 
 /* flow / faq */
 .flow{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:f}
@@ -158,18 +162,18 @@ footer{position:relative;z-index:1;text-align:center;font-size:.75rem;color:#7d8
   
   .pains,.f4,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .styles,.keys,.six,.flow{grid-template-columns:minmax(0,1fr)}
-  .works{grid-template-columns:repeat(2,minmax(0,1fr))}
   .adm{grid-template-columns:minmax(0,1fr)}
   .ad-ph{display:none}
   .sty{display:grid;grid-template-columns:44% minmax(0,1fr)}
   .sty figure{aspect-ratio:auto;padding:10px 8px 0}
   .sty div{border-top:0;border-left:2px solid var(--y2);display:flex;flex-direction:column;justify-content:center}
 }
+@media (max-width:900px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){
   .back{white-space:nowrap;font-size:.74rem;padding:4px 10px}.logo span{font-size:1.02rem}
   .pains{grid-template-columns:minmax(0,1fr)}
   .f4 div{padding:12px}
-  .works{grid-template-columns:minmax(0,1fr)}
+  .works{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.geo .spin,.geo .bob,.live i{animation:none}}
 </style>
@@ -264,7 +268,7 @@ footer{position:relative;z-index:1;text-align:center;font-size:.75rem;color:#7d8
       <div class="stat"><strong>数秒</strong><span>入力から全員の画面へ</span></div>
       <div class="stat"><strong>0円</strong><span>見る人のアプリ代・登録</span></div>
       <div class="stat"><strong>2面</strong><span>A・Bコート同時進行</span></div>
-      <div class="stat"><strong>4大会</strong><span>これまでの運用実績</span></div>
+      <div class="stat"><strong>8サイト</strong><span>これまでの制作実績</span></div>
     </div>
     <ul class="chk"><li>チームを選ぶと、そのチームの試合だけ表示</li><li>次の試合・終わった試合がひと目でわかる</li><li>ライト／ダーク表示、会場用QRコード</li></ul>
   </section>
@@ -275,7 +279,7 @@ footer{position:relative;z-index:1;text-align:center;font-size:.75rem;color:#7d8
   </section>
 
   <section class="panel">
-    <h2><em>WORKS</em>これまでに作った速報サイト</h2>
+    <h2><em>WORKS</em>これまでに作った速報サイト<span class="total">合計<b>8</b>サイト</span></h2>
     <div class="works">
       <a href="https://dodge-taikaisokuhou-sekigahara2026.vercel.app/" target="_blank" rel="noopener">関ケ原合戦2026<i>→</i></a>
       <a href="https://dodge-taikaisokuhou-kakei2026.vercel.app" target="_blank" rel="noopener">第19回 霞渓杯<i>→</i></a>
@@ -283,6 +287,8 @@ footer{position:relative;z-index:1;text-align:center;font-size:.75rem;color:#7d8
       <a href="https://kobudodge51.github.io/choujou2026/" target="_blank" rel="noopener">頂上決戦2026<i>→</i></a>
       <a href="https://kobudodge51.github.io/pyoko2026/" target="_blank" rel="noopener">ぴょこたんカップ2026<i>→</i></a>
       <a href="https://kobudodge51.github.io/rerise2026/" target="_blank" rel="noopener">Re:RISE CUP 2026<i>→</i></a>
+      <a href="https://kobudodge51.github.io/jkcup8/" target="_blank" rel="noopener">第8回 JK杯（バレーボール）<i>→</i></a>
+      <span>ドッジボール大会速報 試作<i>非公開</i></span>
     </div>
   </section>
 
