@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ドッジボール大会速報サイト｜ひかりパートナーズ</title>
+<meta name="description" content="本部で結果を入れた瞬間、保護者・選手・応援のスマホに試合結果と順位が届く、大会専用の速報サイトを制作します。">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-title" content="HIKARI">
+<meta name="theme-color" content="#0b1230">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* 濃紺の夜のアリーナに、スコアボードの黄色。金の細線で高級感を残す */
+:root{
+  --navy:#0b1230; --navy2:#121c45; --ink:#e9edf6; --muted:#a9b3cc;
+  --y1:#fff3b0; --y2:#ffd23f; --y3:#f5b700; --y4:#c98a00;
+  --line:rgba(255,210,63,.22);
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--navy);scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 560px at 92% -8%,rgba(255,210,63,.22),transparent 60%),radial-gradient(760px 480px at -5% 35%,rgba(56,92,214,.28),transparent 65%),linear-gradient(165deg,#16224f 0%,#0b1230 48%,#060a1c 100%) fixed;color:var(--ink);font-family:var(--body);font-size:14.5px;line-height:1.55;font-feature-settings:"palt";overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.geo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.geo::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,210,63,.16) 1.2px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.geo svg{position:absolute;inset:0;width:100%;height:100%}
+.geo .spin{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
+.geo .bob{animation:bob 9s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{to{transform:translateY(18px)}}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:30;background:rgba(6,10,28,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:linear-gradient(90deg,transparent,var(--y3) 30%,var(--y1) 50%,#c0c7cf 70%,transparent)}
+.hin{display:flex;align-items:center;gap:12px;min-height:50px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo img{height:30px;width:auto;border-radius:6px}
+.logo span{font-family:var(--display);font-weight:900;font-size:1.2rem;letter-spacing:.03em}
+.logo b{color:var(--y2);margin-left:3px}
+.back{margin-left:auto;font-family:var(--head);font-weight:700;font-size:.82rem;text-decoration:none;padding:5px 12px;border-radius:999px;border:1px solid rgba(192,199,207,.5)}
+.back:hover{background:rgba(255,255,255,.12)}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:28px 20px}
+.eb{display:inline-flex;align-items:center;gap:8px}
+.eb b{padding:3px 12px;border-radius:6px;font-family:var(--head);font-weight:900;font-size:.85rem;color:var(--navy);background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),linear-gradient(100deg,var(--y1),var(--y2) 50%,var(--y3))}
+.eb span{font-family:var(--head);font-weight:700;font-size:.85rem;color:#dfe5f3}
+h1{font-family:var(--head);font-weight:900;font-size:clamp(2rem,4.8vw,3.3rem);line-height:1.18;margin-top:12px;letter-spacing:.01em;color:#fff}
+h1 span{background:linear-gradient(100deg,var(--y1),var(--y2) 45%,var(--y3));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,210,63,.35))}
+.lead{margin-top:12px;font-size:.95rem;color:#cdd4e6}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 22px;min-height:44px;border-radius:999px;font-family:var(--head);font-weight:900;font-size:.92rem;text-decoration:none;color:var(--navy);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),linear-gradient(110deg,var(--y1),var(--y2) 45%,var(--y3) 80%,var(--y1));background-size:100% 100%,200% 100%;box-shadow:0 10px 24px -8px rgba(255,190,0,.55);transition:background-position .35s}
+.btn:hover{background-position:100% 0}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(192,199,207,.6);box-shadow:none}
+.stage{position:relative}
+.stage img{border-radius:18px;box-shadow:0 26px 50px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,210,63,.35)}
+.live{position:absolute;z-index:3;left:2%;top:8%;display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(6,10,28,.82);border:1px solid var(--line);font-family:var(--display);font-weight:900;letter-spacing:.12em;font-size:.95rem}
+.live i{width:9px;height:9px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 0 rgba(255,77,94,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,77,94,0)}100%{box-shadow:0 0 0 0 rgba(255,77,94,0)}}
+
+/* PANELS */
+.panel{position:relative;background:linear-gradient(180deg,rgba(23,33,78,.92),rgba(12,18,48,.94));border:1px solid rgba(192,199,207,.16);border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 20px 44px -26px rgba(0,0,0,.9);overflow:hidden}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#3a4a8a,var(--y3) 25%,var(--y1) 50%,#c0c7cf 75%,#3a4a8a)}
+h2{font-family:var(--head);font-weight:900;font-size:1.1rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:#fff}
+h2 em{font-style:normal;font-family:var(--display);font-size:1.55rem;letter-spacing:.03em;background:linear-gradient(90deg,var(--y1),var(--y2) 55%,#c0c7cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:.8rem;color:var(--muted);margin-top:3px}
+.big{font-family:var(--head);font-weight:900;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.25;margin-top:6px;color:#fff}
+.big span{color:var(--y2)}
+.ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,var(--y1),var(--y2) 50%,var(--y3));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 18px -8px rgba(255,190,0,.6)}
+.ic svg{width:26px;height:26px;stroke:var(--navy);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* problem */
+.pains{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pains li{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);font-size:.8rem;color:var(--muted);line-height:1.45}
+.pains li b{display:block;color:#fff;font-family:var(--head);font-weight:900;font-size:.92rem;margin-bottom:2px}
+.pains .ic{background:rgba(255,210,63,.1);box-shadow:inset 0 0 0 1px rgba(255,210,63,.35)}
+.pains .ic svg{stroke:var(--y2)}
+.arrow{display:flex;align-items:center;gap:16px;justify-content:center;margin-top:16px;font-family:var(--head);font-weight:900;font-style:italic;font-size:clamp(1rem,2.2vw,1.35rem);color:#fff}
+.arrow::before,.arrow::after{content:"";flex:1;max-width:220px;height:1px;background:linear-gradient(90deg,transparent,var(--y2))}
+.arrow::after{background:linear-gradient(90deg,var(--y2),transparent)}
+.arrow em{font-style:italic;color:var(--y2);text-shadow:0 0 14px rgba(255,210,63,.5)}
+
+/* features */
+.f4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.f4 div{padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}
+.f4 h3{font-family:var(--head);font-weight:900;font-size:1rem;margin:10px 0 4px;color:#fff}
+.f4 p{font-size:.8rem;color:var(--muted)}
+
+/* styles */
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.sty{border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+.sty figure{margin:0;padding:16px 14px 0;aspect-ratio:1/0.92;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 30%,rgba(255,210,63,.22),transparent 65%),linear-gradient(180deg,#1c2a63,#0e1640)}
+.sty figure.lt{background:radial-gradient(circle at 50% 30%,rgba(255,210,63,.35),transparent 65%),linear-gradient(180deg,#f4f6fb,#dfe4f0)}
+.sty figure img{max-height:100%;width:auto;filter:drop-shadow(0 18px 20px rgba(0,0,0,.45));transition:transform .5s}
+.sty:hover figure img{transform:translateY(-6px)}
+.sty div{padding:12px 14px 14px;border-top:2px solid var(--y2)}
+.sty b{font-family:var(--head);font-weight:900;font-size:1.02rem;color:#fff}
+.sty p{font-size:.8rem;color:var(--muted);margin-top:3px}
+
+/* admin */
+.adm{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,.8fr);gap:14px;margin-top:12px;align-items:center}
+.pc{border-radius:14px;overflow:hidden;padding:3px;background:linear-gradient(145deg,var(--y1),var(--y3) 45%,#3a4a8a 80%,var(--y2));box-shadow:0 20px 40px -20px rgba(0,0,0,.9)}
+.pc img{border-radius:11px}
+.ad-ph img{filter:drop-shadow(0 18px 22px rgba(0,0,0,.6));margin:0 auto;max-height:330px;width:auto}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.keys div{padding:10px 12px;border-left:3px solid var(--y2);background:rgba(255,255,255,.03);border-radius:0 10px 10px 0}
+.keys b{display:block;font-family:var(--head);font-weight:900;font-size:.92rem;color:#fff}
+.keys span{font-size:.78rem;color:var(--muted)}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.six div{display:flex;gap:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}
+.six .ic{width:38px;height:38px;border-radius:10px}
+.six .ic svg{width:21px;height:21px}
+.six b{display:block;font-family:var(--head);font-weight:900;font-size:.92rem;color:#fff}
+.six span{font-size:.78rem;color:var(--muted);line-height:1.45}
+
+/* stats band */
+.band{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%),linear-gradient(115deg,var(--y1),var(--y2) 40%,var(--y3) 85%);color:var(--navy);border:0}
+.band::before{background:linear-gradient(90deg,var(--navy),#3a4a8a,var(--navy))}
+.band h2{color:var(--navy)}
+.band h2 em{background:none;-webkit-text-fill-color:var(--navy);color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.stat{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 22px -14px rgba(11,18,48,.5)}
+.stat strong{display:block;font-family:var(--head);font-weight:900;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.05}
+.stat span{font-size:.8rem;font-weight:700}
+.chk{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;font-size:.86rem}
+.chk li::before{content:"●";color:var(--navy);margin-right:6px;font-size:.7em;vertical-align:2px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,210,63,.45);font-family:var(--head);font-weight:700;font-size:.86rem}
+
+/* works */
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.works a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-radius:12px;text-decoration:none;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);font-family:var(--head);font-weight:900;font-size:.9rem;transition:border-color .25s,background .25s}
+.works a:hover{border-color:var(--y2);background:rgba(255,210,63,.08)}
+.works a i{font-style:normal;color:var(--y2)}
+
+/* flow / faq */
+.flow{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:f}
+.flow li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);counter-increment:f;font-size:.8rem;color:var(--muted)}
+.flow li::before{content:counter(f);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:1.2rem;color:var(--navy);background:linear-gradient(145deg,var(--y1),var(--y2) 50%,var(--y3))}
+.flow b{display:block;font-family:var(--head);font-weight:900;font-size:.95rem;color:#fff}
+.faq details{border-top:1px solid rgba(192,199,207,.2);padding:9px 2px}
+.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-family:var(--head);font-weight:900;font-size:.9rem;list-style:none;display:flex;gap:8px;color:#fff}
+.faq summary::before{content:"Q";font-family:var(--display);color:var(--y2);font-size:1.1rem;line-height:1.2}
+.faq p{font-size:.82rem;color:var(--muted);margin:4px 0 0 18px}
+.end{text-align:center;padding:20px 18px 24px}
+.end p{font-size:.86rem;color:var(--muted);margin:6px 0 12px}
+footer{position:relative;z-index:1;text-align:center;font-size:.75rem;color:#7d87a3;padding-block:6px 26px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  
+  .pains,.f4,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .styles,.keys,.six,.flow{grid-template-columns:minmax(0,1fr)}
+  .works{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adm{grid-template-columns:minmax(0,1fr)}
+  .ad-ph{display:none}
+  .sty{display:grid;grid-template-columns:44% minmax(0,1fr)}
+  .sty figure{aspect-ratio:auto;padding:10px 8px 0}
+  .sty div{border-top:0;border-left:2px solid var(--y2);display:flex;flex-direction:column;justify-content:center}
+}
+@media (max-width:520px){
+  .back{white-space:nowrap;font-size:.74rem;padding:4px 10px}.logo span{font-size:1.02rem}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .f4 div{padding:12px}
+  .works{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.geo .spin,.geo .bob,.live i{animation:none}}
+</style>
+</head>
+<body>
+<div class="geo" aria-hidden="true"><svg viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#f5b700"/></linearGradient>
+  <pattern id="dia" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v14" stroke="#c0c7cf" stroke-opacity=".3" stroke-width="2"/></pattern></defs>
+  <circle cx="1250" cy="110" r="230" stroke="#c0c7cf" stroke-opacity=".22" stroke-dasharray="2 9" stroke-width="2"/>
+  <g class="spin"><path d="M1060 420 l78 -135 l78 135 z" stroke="#ffd23f" stroke-opacity=".6" stroke-width="2.5"/></g>
+  <rect x="60" y="520" width="170" height="170" rx="10" transform="rotate(18 145 605)" fill="url(#dia)"/>
+  <rect x="60" y="520" width="170" height="170" rx="10" transform="rotate(18 145 605)" stroke="#c0c7cf" stroke-opacity=".4" stroke-width="2"/>
+  <path d="M-40 250 a180 180 0 0 1 360 0" stroke="#ffd23f" stroke-opacity=".35" stroke-width="2"/>
+  <g class="bob"><circle cx="370" cy="130" r="14" fill="url(#gg)"/><circle cx="1340" cy="580" r="10" fill="#ffffff" fill-opacity=".8"/><circle cx="640" cy="890" r="12" fill="#ffd23f"/><rect x="930" y="620" width="18" height="18" transform="rotate(45 939 629)" fill="#ffffff" fill-opacity=".7"/></g>
+  <g stroke="#c0c7cf" stroke-opacity=".22" stroke-width="2"><path d="M1170 790 l230 -230"/><path d="M1200 820 l230 -230"/><path d="M1230 850 l230 -230"/></g>
+  <path d="M880 960 q60 -80 120 0 t120 0 t120 0" stroke="#ffd23f" stroke-opacity=".4" stroke-width="2.5"/>
+  <g class="spin"><path d="M300 860 l20 -35 l40 0 l20 35 l-20 35 l-40 0 z" stroke="#ffd23f" stroke-opacity=".6" stroke-width="2"/></g>
+  <circle cx="820" cy="430" r="240" stroke="#c0c7cf" stroke-opacity=".12" stroke-width="1.5" stroke-dasharray="4 10"/>
+</svg></div>
+<header><div class="wrap hin">
+  <a class="logo" href="index.html"><img src="logo.png" alt=""><span>HIKARI<b>PARTNERS</b></span></a>
+  <a class="back" href="index.html">← 制作実績へ戻る</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eb"><b>ドッジボール大会</b><span>速報サイト 制作します</span></span>
+      <h1>大会の熱を、<br>その場で<span>スマホへ。</span></h1>
+      <p class="lead">本部で結果を入れた瞬間、保護者・選手・応援のスマホに試合結果と順位が届きます。アプリのインストールは不要。QRコードを読むだけです。</p>
+      <div class="cta"><a class="btn" href="https://dodge-taikaisokuhou-sekigahara2026.vercel.app/" target="_blank" rel="noopener">実際の速報を見る →</a><a class="btn ghost" href="#flow">ご依頼の流れ</a></div>
+    </div>
+    <div class="stage"><span class="live"><i></i>LIVE</span><img src="sk/sokuhou-pick.jpg" alt="トーナメント・開幕アニメーション・東西の戦況の画面" width="990" height="778"></div>
+  </section>
+
+  <section class="panel">
+    <h2><em>PROBLEM</em>大会の日、こんなことはありませんか</h2>
+    <ul class="pains">
+      <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M8 11h8M8 15h5"/></svg></span><div><b>結果は掲示板だけ</b>張り出しを見に、何度も本部まで行き来する。</div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></span><div><b>「今どうなってる？」</b>応援に来られない家族から、連絡が何度も届く。</div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg></span><div><b>順位の計算が大変</b>勝ち点や内野人数を、本部が手作業で集計している。</div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>次の試合が分からない</b>コートと時間を、選手も保護者も探している。</div></li>
+    </ul>
+    <p class="arrow">大会速報サイトで、<em>みんなのスマホへ</em></p>
+  </section>
+
+  <section class="panel">
+    <h2><em>FEATURES</em>速報サイトでできること</h2>
+    <div class="f4">
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>結果がすぐ届く</h3><p>入力から数秒で、全員の画面が自動で切り替わります。</p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg></span><h3>順位も勝ち上がりも自動</h3><p>リーグ表・トーナメント・勝点・内野人数まで、大会ルールどおりに計算。</p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></span><h3>QRとLINEで、すぐ共有</h3><p>会場に貼るQRコードと案内チラシもセット。保護者へのLINE送信もワンタップ。</p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><h3>大会ごとのオリジナル</h3><p>ポスターの世界観で表紙・配色・開幕アニメーションを作ります。</p></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><em>STYLES</em>大会の形に合わせて、まったく違う顔に</h2>
+    <p class="sub">リーグ・トーナメント・対抗戦。大会の形式もポスターの世界観も、その大会のために一から作ります。※画面の大会名・チーム名は架空のものです。</p>
+    <div class="styles">
+      <div class="sty"><figure><img src="sk/st-taiko.png" alt="対抗戦スタイルの画面" loading="lazy" width="900" height="913"></figure><div><b>対抗戦スタイル</b><p>2つの地域の対抗戦。60チーム超・11リーグを、勝ち＋内野人数のポイントで集計。</p></div></div>
+      <div class="sty"><figure class="lt"><img src="sk/st-tour.png" alt="トーナメントスタイルの画面" loading="lazy" width="900" height="899"></figure><div><b>トーナメントスタイル</b><p>24チームの予選リーグ・交流戦から、決勝トーナメント表まで自動で勝ち上がり。</p></div></div>
+      <div class="sty"><figure class="lt"><img src="sk/st-league.png" alt="リーグと部門別スタイルの画面" loading="lazy" width="900" height="949"></figure><div><b>リーグ＋部門別スタイル</b><p>部門ごとのリーグ順位と対戦表。組み合わせは当日まで非公開にもできます。</p></div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><em>ADMIN</em>本部の管理画面</h2>
+    <p class="big">入力は、<span>テンキーだけ。</span></p>
+    <div class="adm">
+      <div class="pc"><img src="sk/adm-pc.jpg" alt="Aコート・Bコートの結果入力画面" loading="lazy" width="2123" height="940"></div>
+      <div class="ad-ph"><img src="sk/adm-phone.png" alt="大会収支の画面" loading="lazy" width="528" height="1103"></div>
+    </div>
+    <div class="keys">
+      <div><b>左→右→Enterで保存</b><span>2桁目は自動で右の欄へ。次の試合に自動で進みます。</span></div>
+      <div><b>Aコート・Bコートを2列で</b><span>2面同時進行でも、コートごとに迷わず入力。</span></div>
+      <div><b>スマホは数字2つで保存</b><span>コート横からでも、その場で入力できます。</span></div>
+    </div>
+    <div class="six">
+      <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><p><b>組み合わせは当日まで非公開</b><span>ボタン1つで一般に公開。準備中の対戦表は見せません。</span></p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span><p><b>勝敗は閉会式で発表</b><span>後半は東西ポイントを「？？？」に。最後まで盛り上がります。</span></p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/></svg></span><p><b>大会収支をその場で計算</b><span>参加費は自動計算。会場費・ボール代・弁当代などを入れるだけ。</span></p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4v-6H4zM10 20h4V8h-4zM16 20h4V4h-4z"/></svg></span><p><b>大会ルールどおりの順位</b><span>勝点・東西人数・直接対戦・同率、Vポイントや3セットマッチにも対応。</span></p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9z"/></svg></span><p><b>開幕アニメーション</b><span>ページを開くたびに演出が変わる、大会専用のオープニング。</span></p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><p><b>アクセス数もわかる</b><span>何人が見たかを表示。ダークモードにも対応しています。</span></p></div>
+    </div>
+  </section>
+
+  <section class="panel band">
+    <h2><em>RESULTS</em>どの大会にも入っています</h2>
+    <div class="stats">
+      <div class="stat"><strong>数秒</strong><span>入力から全員の画面へ</span></div>
+      <div class="stat"><strong>0円</strong><span>見る人のアプリ代・登録</span></div>
+      <div class="stat"><strong>2面</strong><span>A・Bコート同時進行</span></div>
+      <div class="stat"><strong>4大会</strong><span>これまでの運用実績</span></div>
+    </div>
+    <ul class="chk"><li>チームを選ぶと、そのチームの試合だけ表示</li><li>次の試合・終わった試合がひと目でわかる</li><li>ライト／ダーク表示、会場用QRコード</li></ul>
+  </section>
+
+  <section class="panel">
+    <h2><em>FORMATS</em>対応できる大会</h2>
+    <div class="tags"><span>予選リーグ＋決勝トーナメント</span><span>部門別リーグ</span><span>県対抗・東西対抗</span><span>2面同時進行</span><span>交流戦</span><span>3セットマッチ</span></div>
+  </section>
+
+  <section class="panel">
+    <h2><em>WORKS</em>これまでに作った速報サイト</h2>
+    <div class="works">
+      <a href="https://dodge-taikaisokuhou-sekigahara2026.vercel.app/" target="_blank" rel="noopener">関ケ原合戦2026<i>→</i></a>
+      <a href="https://dodge-taikaisokuhou-kakei2026.vercel.app" target="_blank" rel="noopener">第19回 霞渓杯<i>→</i></a>
+      <a href="https://kobudodge51.github.io/zennihon-joshi12/" target="_blank" rel="noopener">第12回 全日本女子総合選手権<i>→</i></a>
+      <a href="https://kobudodge51.github.io/choujou2026/" target="_blank" rel="noopener">頂上決戦2026<i>→</i></a>
+      <a href="https://kobudodge51.github.io/pyoko2026/" target="_blank" rel="noopener">ぴょこたんカップ2026<i>→</i></a>
+      <a href="https://kobudodge51.github.io/rerise2026/" target="_blank" rel="noopener">Re:RISE CUP 2026<i>→</i></a>
+    </div>
+  </section>
+
+  <section class="panel" id="flow">
+    <h2><em>FLOW</em>ご依頼の流れ</h2>
+    <ol class="flow">
+      <li><div><b>資料をいただく</b>要項・対戦表・ポスター</div></li>
+      <li><div><b>試作を確認</b>仮のスコアで動きを確認・修正</div></li>
+      <li><div><b>当日に公開</b>専用URL・QRコード・管理ログイン</div></li>
+    </ol>
+  </section>
+
+  <section class="panel faq">
+    <h2><em>FAQ</em>よくある質問</h2>
+    <details open><summary>見る人はアプリを入れる必要がありますか？</summary><p>必要ありません。QRコードやLINEのリンクから、スマホのブラウザで開くだけです。登録もいりません。</p></details>
+    <details><summary>結果の入力は誰がしますか？</summary><p>大会本部の方が管理画面から入力します。テンキーだけで入れられるので、パソコンが得意でなくても大丈夫です。</p></details>
+    <details><summary>ドッジボール以外の大会でも作れますか？</summary><p>作れます。バレーボール大会の速報も制作・運用しました。リーグ表やトーナメント表を使う大会なら合わせられます。</p></details>
+    <details><summary>どれくらい前に相談すればいいですか？</summary><p>要項と対戦表がそろっていれば準備できます。デザインや演出にこだわる場合は、早めにご相談ください。</p></details>
+  </section>
+
+  <section class="panel end">
+    <h2 style="justify-content:center"><em>CONTACT</em>1大会から制作します</h2>
+    <p>まずは実際の速報サイトを、スマホで開いて確かめてみてください。</p>
+    <div class="cta" style="justify-content:center"><a class="btn" href="https://dodge-taikaisokuhou-sekigahara2026.vercel.app/" target="_blank" rel="noopener">実際の速報を見る →</a><a class="btn ghost" href="index.html">制作実績のトップへ</a></div>
+  </section>
+</main>
+<footer>ひかりパートナーズ　／　岐阜県</footer>
+</body>
+</html>

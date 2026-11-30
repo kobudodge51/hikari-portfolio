@@ -197,6 +197,15 @@ h2 em{font-style:normal;font-family:var(--display);font-size:1.4rem;letter-spaci
 @keyframes spin2{to{transform:rotate(360deg)}}
 @media (max-width:480px){.stats button{min-height:88px}.stats b{font-size:2.4rem!important}}
 @media (prefers-reduced-motion:reduce){.stats button,.stats button::before{animation:none}}
+.feat.navy{margin-top:6px;background:radial-gradient(520px 280px at 100% 0%,rgba(255,210,63,.24),transparent 70%),radial-gradient(420px 260px at 0% 100%,rgba(56,92,214,.28),transparent 70%),linear-gradient(150deg,#18245a,#0c1335 60%,#060a1c) padding-box,linear-gradient(120deg,#fff3b0,#ffd23f 30%,#3a4a8a 50%,#c0c7cf 75%,#fff3b0) border-box}
+.feat.navy::before{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),linear-gradient(100deg,#fff3b0,#ffd23f 55%,#f5b700);color:#0b1230}
+.feat.navy .feat-img{background:#0b1230}
+.feat.navy .badge{background:linear-gradient(100deg,#f5b700,#ffd23f 55%,#fff3b0);color:#0b1230}
+.feat.navy .feat-h small,.feat.navy .merits b{color:#ffd23f}
+.feat.navy .feat-h{text-shadow:0 0 18px rgba(255,210,63,.4),0 2px 0 rgba(0,0,0,.6)}
+.feat.navy .feat-h::after{background:linear-gradient(90deg,#3a4a8a,#ffd23f 40%,#fff3b0 60%,#ffd23f 80%,transparent);background-size:200% 100%}
+.feat.navy .merits li{border-left-color:#ffd23f}
+.feat.navy .btn.big{color:#0b1230!important;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),linear-gradient(100deg,#fff3b0,#ffd23f 55%,#f5b700)!important;box-shadow:0 8px 20px -8px rgba(255,190,0,.6)!important}
 .feat.rose{margin-top:6px;background:radial-gradient(520px 280px at 100% 0%,rgba(217,160,144,.26),transparent 70%),radial-gradient(420px 260px at 0% 100%,rgba(183,110,121,.22),transparent 70%),linear-gradient(150deg,#26191c,#160e11 60%,#0b0708) padding-box,linear-gradient(120deg,#f6d5c8,#d9a090 30%,#7d3f48 50%,#c9b1b4 75%,#fff1ea) border-box}
 .feat.rose::before{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),linear-gradient(100deg,#f6d5c8,#d9a090 55%,#9b5a62);color:#2a1215}
 .feat.rose .feat-img{background:#f3e6e1}
@@ -304,6 +313,22 @@ footer{position:relative;z-index:1;padding-block:4px calc(22px + env(safe-area-i
     </div>
   </section>
 
+  <section class="feat navy" id="pickup3">
+    <div class="feat-img"><img src="sk/sokuhou-pick.jpg" alt="大会速報サイトの画面" width="990" height="778" loading="lazy"></div>
+    <div class="feat-txt">
+      <span class="badge">大会運営の方へ</span>
+      <h2 class="feat-h"><small>ドッジボール大会</small>速報サイト</h2>
+      <p class="feat-lead">本部で結果を入れた瞬間、保護者・選手・応援のスマホに試合結果と順位が届きます。アプリのインストールは不要、QRコードを読むだけ。大会ごとにポスターの世界観で仕立てます。</p>
+      <ul class="merits">
+        <li><img class="mic" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13%202%204%2014h7l-1%208%209-12h-7z%22/%3E%3C/svg%3E" alt="" width="34" height="34"><b>結果がすぐ届く</b><span>入力から数秒で反映。</span></li>
+        <li><img class="mic" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M3%209h18M3%2014h18M9%204v16%22/%3E%3C/svg%3E" alt="" width="34" height="34"><b>順位も自動</b><span>リーグもトーナメントも。</span></li>
+        <li><img class="mic" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204h6v6H4zM14%204h6v6h-6zM4%2014h6v6H4zM14%2014h2v2h-2zM18%2018h2v2h-2z%22/%3E%3C/svg%3E" alt="" width="34" height="34"><b>QRで共有</b><span>会場とLINEですぐ広がる。</span></li>
+        <li><img class="mic" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%202.6%205.6%206%20.7-4.5%204.1%201.2%206L12%2016.4%206.7%2019.4l1.2-6L3.4%209.3l6-.7z%22/%3E%3C/svg%3E" alt="" width="34" height="34"><b>大会オリジナル</b><span>表紙も演出も専用に。</span></li>
+      </ul>
+      <div class="feat-cta"><a class="btn big" href="sokuhou.html">特設ページを見る →</a><a class="note2" href="https://dodge-taikaisokuhou-sekigahara2026.vercel.app/" target="_blank" rel="noopener" style="text-decoration:underline">実際の速報を見る</a></div>
+    </div>
+  </section>
+
   <section class="panel" id="how">
     <h2><em>HOW IT WORKS</em>作り方</h2>
     <div class="steps">
@@ -341,6 +366,8 @@ const W = [
  {"c": "event", "k": "大会速報", "n": "第12回 全日本女子総合選手権 速報", "d": "全国大会の試合結果を、その場でスマホから見られる速報ページ。", "l": [["速報を見る", "https://kobudodge51.github.io/zennihon-joshi12/"]]},
  {"c": "event", "k": "大会速報", "n": "頂上決戦2026 速報", "d": "大会当日の試合結果を、その場でスマホから見られる速報ページ。", "l": [["速報を見る", "https://kobudodge51.github.io/choujou2026/"]]},
  {"c": "event", "k": "大会速報", "n": "第19回 霞渓杯 速報", "d": "県内大会の試合結果を、当日その場でスマホから見られる速報ページ。", "l": [["速報を見る", "https://dodge-taikaisokuhou-kakei2026.vercel.app"]]},
+ {"c": "event", "k": "大会速報", "n": "関ケ原合戦2026 速報", "d": "対抗戦形式の大会結果とポイントを、当日その場でスマホから見られる速報ページ。", "l": [["速報を見る", "https://dodge-taikaisokuhou-sekigahara2026.vercel.app/"]]},
+ {"c": "event", "k": "大会速報", "n": "ドッジボール大会速報 試作", "d": "速報サイトの仕組みを試すために作り、仲間内の大会で実際に使った試作版。", "l": []},
  {"c": "event", "k": "大会速報", "n": "ぴょこたんカップ2026 速報", "d": "県内大会の試合結果を、その場でスマホから見られる速報ページ。", "l": [["速報を見る", "https://kobudodge51.github.io/pyoko2026/"]]},
  {"c": "event", "k": "大会速報", "n": "Re:RISE CUP 2026 速報", "d": "U-15部門の大会結果を、当日その場でスマホから見られる速報ページ。実際の大会で運用しました。", "l": [["速報を見る", "https://kobudodge51.github.io/rerise2026/"]]},
  {"c": "event", "k": "大会速報", "n": "第8回 JK杯 速報（バレーボール）", "d": "対戦表、リーグ表、トーナメント表と結果を、参加者がスマホで見られるページ。", "l": [["速報を見る", "https://kobudodge51.github.io/jkcup8/"]]},
