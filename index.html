@@ -228,6 +228,19 @@ footer{position:relative;z-index:1;padding-block:4px calc(22px + env(safe-area-i
 @media (max-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stats button{display:block}}
 @media (max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.can{grid-template-columns:minmax(0,1fr)}.panel{padding:14px 12px}.stats b{font-size:1.6rem}.grid{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.geo .spin,.geo .bob,.jtitle span,.stats button::after,.eyebrow::before{animation:none}.work,.btn,.stats button{transition:none}}
+/* 実績カードをコンパクトに */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,178px),1fr))!important;gap:7px!important}
+.work{padding:6px 6px 8px!important;gap:6px!important;border-radius:10px}
+.thumb{aspect-ratio:16/9;border-radius:7px}
+.thumb .ph b{font-size:.72rem}
+.body{gap:2px!important;padding:0 2px!important}
+.work .kind{font-size:.58rem;padding:0 6px}
+.name{font-size:.8rem!important;line-height:1.28}
+.work p{font-size:.68rem!important;line-height:1.4!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.links{padding-top:3px!important;display:flex;flex-wrap:wrap;gap:4px}
+.work .btn{min-height:27px!important;padding:2px 9px!important;font-size:.66rem!important;gap:3px}
+.work .only{min-height:22px;font-size:.62rem;padding:0 8px}
+@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}.name{font-size:.76rem!important}.work p{font-size:.64rem!important}}
 </style>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
