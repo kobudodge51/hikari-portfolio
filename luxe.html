@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ポートフォリオ 高級感版</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="ひかりパートナーズの制作実績ポートフォリオを、高級サウナサイトのような白黒と明朝体の落ち着いたデザインで作り直した試作ページ。ローディング、ゆっくり拡大縮小するヒーロー写真、スクロールで浮かぶ演出、横スライド、タブで絞り込む作品一覧があります。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;500;700&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f0ec);--sub:light-dark(#666,#a9a6a0);--line:light-dark(#ddd,#333);--alt:light-dark(#f5f4f1,#1a1a1a);--band:light-dark(rgba(255,255,255,.9),rgba(17,17,17,.82))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.9 "Noto Sans JP","Yu Gothic",sans-serif;letter-spacing:.04em;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.serif{font-family:"Noto Serif JP",serif}.en{font-family:"Cormorant Garamond",serif;font-weight:400}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sec{padding:96px 0}.sec h2{text-align:center}.sec h2 .en{display:block;font-size:46px;line-height:1.1}.sec h2 .serif{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-top:10px}
+.sec h2::after{content:"";display:block;width:1px;height:40px;background:var(--ink);margin:22px auto 0}
+.iv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}.iv.fire{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.iv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#loading{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;animation:out .4s cubic-bezier(.19,1,.22,1) 2.4s forwards;pointer-events:none}
+#loading div{text-align:center;opacity:0;animation:fadein 1s ease .3s forwards}
+#loading img{height:64px;margin:0 auto 14px}#loading p{font-size:22px;letter-spacing:.3em}
+@keyframes fadein{to{opacity:1}}@keyframes out{to{opacity:0;visibility:hidden}}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px 24px;color:#fff;transition:background .4s,color .4s}
+header.on{color:var(--ink);background:var(--band);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+header .logo{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:.25em}
+header .logo img{height:30px}
+header nav{margin-left:auto;display:flex;gap:26px;font-size:13px}
+header .cta{background:#111;color:#fff;padding:10px 22px;font-size:13px;display:flex;gap:14px;align-items:center}
+header .cta::after{content:"";width:28px;height:1px;background:#fff}
+@media(max-width:860px){header nav{display:none}header .cta{margin-left:auto;padding:8px 14px}}
+</style>
+<div id="loading"><div><img src="logo.png" alt=""><p class="en">HIKARI PARTNERS</p></div></div>
+<header id="hd"><a class="logo en" href="#top"><img src="logo.png" alt="">HIKARI</a>
+<nav class="serif"><a href="#concept">Concept</a><a href="#pickup">Pick up</a><a href="#works">Works</a><a href="#flow">Flow</a></nav>
+<a class="cta serif" href="#contact">相談する</a></header>
+
+<style>
+.hero{position:relative;height:100svh;min-height:560px;background:#0b0b0b;overflow:hidden}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 2s ease}
+.hero .sl.on{opacity:1}
+.hero .sl img{position:absolute;inset:6% 4% 6% 34%;width:62%;height:88%;object-fit:contain}
+.hero .sl.on img{animation:zoom 10s linear forwards}
+@keyframes zoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+.hero .copy{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:2;display:grid;gap:14px;padding-left:24px}
+.hero .copy span{background:var(--band);color:var(--ink);padding:6px 18px;width:fit-content;font-size:clamp(22px,3.4vw,40px);line-height:1.5;font-weight:500}
+.hero .copy p{background:var(--band);color:var(--ink);padding:14px 18px;max-width:440px;font-size:13px;line-height:2}
+.hero .copy a{background:#111;color:#fff;width:fit-content;padding:14px 26px;font-size:14px;display:flex;gap:16px;align-items:center;margin-top:6px}
+.hero .copy a::after{content:"";width:34px;height:1px;background:#fff}
+.dots{position:absolute;right:24px;bottom:24px;z-index:2;display:flex;gap:10px}
+.dots i{width:28px;height:2px;background:#fff;opacity:.35;transition:opacity .4s}.dots i.on{opacity:1}
+@media(max-width:860px){.hero .sl img{inset:10% 4% 34% 4%;width:92%;height:56%}.hero .copy{top:auto;bottom:40px;transform:none;padding:0 16px}}
+</style>
+<section class="hero" id="top">
+<div class="sl on"><img src="team-app-pick.png" alt="ドッジボールチーム連絡アプリの画面"></div>
+<div class="sl"><img src="bk/booking-pick.jpg" alt="サロン向け予約管理システムの画面"></div>
+<div class="sl"><img src="sk/sokuhou-pick.jpg" alt="ドッジボール大会速報サイトの画面"></div>
+<div class="copy serif">
+<span>ゲームも、お店のサイトも、</span><span>仕事のアプリも。</span>
+<p class="sans">岐阜から、Webサイト・管理システム・アプリ・ゲームを。現場で本当に必要なものを形にしています。</p>
+<a href="#works">作品を見る</a></div>
+<div class="dots"><i class="on"></i><i></i><i></i></div>
+</section>
+
+<style>
+.concept .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:56px}
+.concept h3{font-size:clamp(22px,2.6vw,30px);font-weight:500;line-height:1.7}
+.concept .txt p{color:var(--sub);margin-top:22px}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.nums div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 22px}
+.nums b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:54px;line-height:1}
+.nums span{font-size:12px;color:var(--sub)}
+@media(max-width:860px){.concept .wrap{grid-template-columns:1fr;gap:36px}}
+</style>
+<section class="sec concept" id="concept">
+<h2 class="iv"><span class="en">Concept</span><span class="serif">ごあいさつ</span></h2>
+<div class="wrap">
+<div class="txt iv"><h3 class="serif">現場で必要なものを、<br>すぐに、確かな形に。</h3>
+<p>岐阜で保険代理店を営みながら、Webサイト・管理システム・アプリ・ゲームを作っています。プログラミング未経験から始めて、ドッジボールの現場や地域のお店で実際に必要なものを形にしてきました。今は1日1サイト作成を目標に日々制作に勤しんでいます。</p></div>
+<div class="nums iv" id="nums"></div>
+</div></section>
+
+
+<style>
+.gal{overflow:hidden;padding:0 0 96px;background:var(--bg)}
+.gal .track{display:flex;gap:18px;width:max-content;animation:flow 60s linear infinite}
+.gal:hover .track{animation-play-state:paused}
+.gal img{height:300px;width:auto;box-shadow:0 18px 30px -20px rgba(0,0,0,.5)}
+.gal p{text-align:center;font-size:12px;color:var(--sub);margin-top:18px}
+@keyframes flow{to{transform:translateX(-50%)}}
+@media(max-width:860px){.gal img{height:220px}}
+</style>
+<section class="gal" aria-label="制作した画面の一部"><div class="track" id="track"></div><p class="serif">実際に作った画面の一部（見本データを含みます）</p></section>
+
+<style>
+.points{background:var(--alt)}
+.pts{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.pts li{background:var(--bg);padding:34px 28px;opacity:0;transform:translateY(40px);transition:all .8s ease}
+.pts.fire li{opacity:1;transform:none}
+.pts li:nth-child(2){transition-delay:.1s}.pts li:nth-child(3){transition-delay:.2s}.pts li:nth-child(4){transition-delay:.3s}.pts li:nth-child(5){transition-delay:.4s}.pts li:nth-child(6){transition-delay:.5s}
+.pts .top{display:flex;align-items:center;gap:16px}.pts .top img{width:64px;height:64px}
+.pts .en{font-size:26px;color:var(--sub);line-height:1}
+.pts h3{font-size:18px;font-weight:500;margin:14px 0 8px}
+.pts p{font-size:13px;color:var(--sub);line-height:1.9}
+@media(max-width:860px){.pts{grid-template-columns:1fr}}
+</style>
+<section class="sec points">
+<h2 class="iv"><span class="en">What I make</span><span class="serif">作れるもの</span></h2>
+<div class="wrap"><ul class="pts iv" id="pts"></ul></div>
+</section>
+
+<style>
+.pick .rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px calc(50% - 360px) 10px;scrollbar-width:none}
+.pick .rail::-webkit-scrollbar{display:none}
+.pick .card{flex:0 0 720px;scroll-snap-align:center;transition:opacity .5s}
+.pick .card:not(.cur){opacity:.4}
+.pick .card .ph{background:#0b0b0b;aspect-ratio:16/10;display:grid;place-items:center;padding:14px}
+.pick .card img{max-height:100%;object-fit:contain}
+.pick .card h3{font-size:20px;font-weight:500;margin-top:18px}
+.pick .card p{font-size:13px;color:var(--sub)}
+.pick .card a{display:inline-flex;gap:14px;align-items:center;margin-top:12px;font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.arrows{display:flex;justify-content:center;gap:16px;margin-top:20px}
+.arrows button{width:52px;height:52px;border:1px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.arrows button:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:860px){.pick .rail{padding:40px 8% 10px;gap:14px}.pick .card{flex-basis:84%}}
+</style>
+<section class="sec pick" id="pickup">
+<h2 class="iv"><span class="en">Pick up</span><span class="serif">おすすめの制作</span></h2>
+<div class="rail" id="rail"></div>
+<div class="arrows"><button id="prev" aria-label="前へ">←</button><button id="next" aria-label="次へ">→</button></div>
+</section>
+
+<style>
+.works .tab{display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin:48px 0 0;padding:0;list-style:none}
+.works .tab button{background:none;border:1px solid var(--line);color:var(--sub);padding:12px 22px;font:inherit;font-size:13px;cursor:pointer;margin:-1px 0 0 -1px;min-height:44px}
+.works .tab button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:36px 24px;animation:fadein .6s}
+.list .w{display:block}
+.list .th{position:relative;aspect-ratio:16/10;overflow:hidden;background:#111;display:grid;place-items:center}
+.list .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s ease}
+.list a.w:hover .th img{transform:scale(1.06)}
+.list .th span{color:#f2f0ec;font-family:"Noto Serif JP",serif;font-size:15px;padding:0 18px;text-align:center;line-height:1.7}
+.list .th span::after{content:"";display:block;width:24px;height:1px;background:#f2f0ec;margin:12px auto 0;opacity:.6}
+.list .meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.list b{font-family:"Noto Serif JP",serif;font-weight:500;font-size:15px;line-height:1.6}
+.list small{display:block;font-size:11px;color:var(--sub);margin-top:6px}
+.list .go{flex:none;font-size:11px;display:flex;gap:8px;align-items:center}
+.list a .go::after{content:"";width:22px;height:1px;background:var(--ink);transition:width .3s}
+.list a:hover .go::after{width:36px}
+.list .only{flex:none;color:var(--sub);font-size:11px}
+.list p.d{font-size:12px;color:var(--sub);line-height:1.8;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:600px){.list{grid-template-columns:1fr 1fr;gap:24px 12px}.list b{font-size:13px}.list p.d{display:none}.list .th span{font-size:12px;padding:0 8px}}
+.total{text-align:center;margin-top:14px;font-size:13px;color:var(--sub)}
+.total b{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--ink);font-weight:500;margin:0 4px}
+</style>
+<section class="sec works" id="works">
+<h2 class="iv"><span class="en">Works</span><span class="serif">これまでに作ったもの</span></h2>
+<div class="wrap">
+<p class="total">合計<b id="tot">39</b>作品</p>
+<ul class="tab" id="tab"></ul>
+<div class="list" id="list"></div>
+</div></section>
+
+<style>
+.flow{background:var(--alt)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;counter-reset:s}
+.steps div{padding:0 24px;border-left:1px solid var(--line);opacity:0;transform:translateY(30px);transition:all .8s ease}
+.steps.fire div{opacity:1;transform:none}.steps div:nth-child(2){transition-delay:.15s}.steps div:nth-child(3){transition-delay:.3s}.steps div:nth-child(4){transition-delay:.45s}
+.steps .sic{width:56px;height:56px;margin-bottom:14px}
+.steps .en{font-size:15px;color:var(--sub)}.steps h3{font-size:18px;font-weight:500;margin:6px 0}.steps p{font-size:13px;color:var(--sub)}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr;gap:30px 0}}
+</style>
+<section class="sec flow" id="flow">
+<h2 class="iv"><span class="en">Flow</span><span class="serif">作り方</span></h2>
+<div class="wrap"><div class="steps iv">
+<div><img class="sic" src="icons/st-hear.png" alt="" width="56" height="56"><span class="en">Step 1</span><h3 class="serif">話を聞く</h3><p>困っていることと、誰が使うかを伺います。</p></div>
+<div><img class="sic" src="icons/st-try.png" alt="" width="56" height="56"><span class="en">Step 2</span><h3 class="serif">試作を触る</h3><p>まず動く試作で、完成の姿を確かめられます。</p></div>
+<div><img class="sic" src="icons/st-fix.png" alt="" width="56" height="56"><span class="en">Step 3</span><h3 class="serif">使いながら直す</h3><p>現場の声を聞いて、すぐに手直しします。</p></div>
+<div><img class="sic" src="icons/st-grow.png" alt="" width="56" height="56"><span class="en">Step 4</span><h3 class="serif">公開して育てる</h3><p>なるべく無料の範囲で公開し、更新も続けます。</p></div>
+</div></div></section>
+
+<style>
+.contact{background:#111;color:#f2f0ec;text-align:center}
+.contact h2::after{background:#f2f0ec}.contact h2 .serif{color:#a9a6a0}
+.contact p{color:#a9a6a0;margin:36px 0 28px;font-size:14px}
+.contact a{display:inline-flex;gap:18px;align-items:center;border:1px solid #f2f0ec;padding:18px 40px;font-family:"Noto Serif JP",serif;transition:all .3s}
+.contact a:hover{background:#f2f0ec;color:#111}
+footer{background:#111;color:#77746e;text-align:center;font-size:11px;padding:0 0 30px;letter-spacing:.2em}
+.note{font-size:11px;color:var(--sub);text-align:center;padding:10px}
+</style>
+<section class="sec contact" id="contact">
+<h2 class="iv"><span class="en">Contact</span><span class="serif">ご相談</span></h2>
+<p>まずは困りごとをお聞かせください。試作からお見せします。</p>
+<a href="https://hikari-portfolio-wine.vercel.app">いまの制作実績サイトを見る →</a>
+</section>
+<footer class="en">HIKARI PARTNERS ／ GIFU</footer>
+<p class="note">デザイン比較用の試作です。作品データは現在のポートフォリオと同じものです。</p>
+
+<script>const W=[{"c":"site","k":"競技団体の公式サイト","n":"岐阜県ドッジボール協会 HPリニューアル","d":"登録チームの紹介と年間の大会予定をまとめた、県協会の公式サイトを作り直しました。","u":"https://gifu-dodgeball-hp.vercel.app","img":""},{"c":"site","k":"全国ポータル","n":"DODGE PORTAL","d":"全国の大会予定、協会リンク、コラム、掲示板を集めるポータルサイト。夜のアリーナがテーマです。","u":"https://dodge-portal.vercel.app","img":""},{"c":"site","k":"選手の特設サイト","n":"中村光一 No.11 特設サイト","d":"ドッジボール日本代表選手の紹介とスポンサー紹介のページ。実績、写真、活動記録を掲載しています。","u":"https://koichi-nakamura-11-japan2026.vercel.app/","img":""},{"c":"site","k":"保険代理店のHP","n":"ひかりパートナーズ","d":"保険代理店ひかりパートナーズのホームページ。取り扱う保険と相談の流れを紹介しています。","u":"","img":""},{"c":"site","k":"美容院のWebページ","n":"岐阜の美容院","d":"Instagramの雰囲気に合わせて作った美容院のページ。検索やGoogleマップでの見つかりやすさも考えています。","u":"","img":""},{"c":"site","k":"接骨院のHP","n":"笠松町の接骨院","d":"施術内容、料金、アクセスを1ページにまとめた接骨院のホームページ。","u":"","img":""},{"c":"site","k":"新規開業のHP","n":"大垣市の接骨院","d":"新しく開業する接骨院のホームページ。予約ページを埋め込む前提で作っています。","u":"","img":""},{"c":"site","k":"サロンの見本サイト","n":"リラクゼーションサロン","d":"個人サロンへの提案用に作った、紹介ページと予約の見本。","u":"","img":""},{"c":"site","k":"教室の体験案内","n":"学習教室の体験ページ","d":"子ども向け教室の体験申し込みページと、曜日ごとの空き状況を見られる画面。","u":"","img":""},{"c":"site","k":"飲食店の紹介ページ","n":"岐阜駅前の居酒屋","d":"集客支援の一環で作った、居酒屋の紹介ページ。","u":"","img":""},{"c":"site","k":"商品紹介ページ","n":"スポーツ向けマッサージオイル","d":"スポーツで疲れた身体に向けた2種類のオイルを、高級ホテルのような雰囲気で紹介するページ。","u":"","img":""},{"c":"site","k":"競技の入口ページ","n":"はじめてのドッジボール","d":"はじめての人に競技の魅力を伝え、近くのチームと大会へ案内するページ。","u":"","img":""},{"c":"app","k":"予約管理システム","n":"サロン向け予約管理システム","d":"24時間ネット予約から、予約・来店管理、顧客リスト、売上の確認までひとつにまとめた予約システム。","u":"https://yoyakukanri-mihon-page.vercel.app","img":""},{"c":"app","k":"予約管理システム","n":"接骨院の予約管理システム","d":"空き枠がひと目で分かる予約画面と、院長がPCとスマホで予約を管理できる画面。","u":"","img":""},{"c":"app","k":"チーム連絡アプリ","n":"ドッジボールチーム連絡アプリ","d":"予定、出欠、連絡、送迎をまとめるアプリ。チームカラーとロゴに合わせて、複数のチームに仕立てています。","u":"","img":"team-app.png"},{"c":"app","k":"勤怠管理システム","n":"運送会社の勤怠管理システム","d":"ドライバーの拘束時間・運転時間・休憩を記録し、月ごとの勤怠をまとめる運送業向けのシステム。","u":"","img":""},{"c":"app","k":"仮の運営パターン","n":"解体業 社内連絡アプリ","d":"現場で使う連絡とスケジュール管理のアプリ。サンプルデータで動く運営パターンの例です。","u":"","img":""},{"c":"app","k":"仮の運営パターン","n":"サウナ施設の管理システム","d":"シフト、給与、経費、在庫を管理するシステム。名前と数字はすべて架空の運営パターンの例です。","u":"","img":""},{"c":"event","k":"公式グッズ販売","n":"HIMARAYA CUP 2026 グッズ販売","d":"チーム単位の注文、確認メール、入金管理、帳票のPDF出力までできる大会グッズの販売サイト。","u":"https://himarayacup2026.vercel.app/","img":""},{"c":"event","k":"大会速報","n":"第13回 全日本女子総合選手権 速報","d":"全国大会の試合結果と順位を、その場でスマホから見られる速報ページ。","u":"https://13th-zenjo-shiga.vercel.app/","img":""},{"c":"event","k":"大会速報","n":"世界ドッジボール選手権 BANGKOK 2026 速報","d":"世界大会の対戦表・リーグ・トーナメントを、国旗つきで見られる速報ページ。","u":"https://dodge-taikaisokuhou-wdc2026-bangkok.vercel.app/","img":""},{"c":"app","k":"遠征ガイド","n":"世界選手権 遠征ガイドアプリ","d":"日本代表男子チームで、世界選手権のバンコク遠征中に使っていた日程・会場・連絡のガイドアプリ。","u":"","img":"wdc-guide.png"},{"c":"event","k":"大会速報","n":"第12回 全日本女子総合選手権 速報","d":"全国大会の試合結果を、その場でスマホから見られる速報ページ。","u":"https://kobudodge51.github.io/zennihon-joshi12/","img":""},{"c":"event","k":"大会速報","n":"頂上決戦2026 速報","d":"大会当日の試合結果を、その場でスマホから見られる速報ページ。","u":"https://kobudodge51.github.io/choujou2026/","img":""},{"c":"event","k":"大会速報","n":"第19回 霞渓杯 速報","d":"県内大会の試合結果を、当日その場でスマホから見られる速報ページ。","u":"https://dodge-taikaisokuhou-kakei2026.vercel.app","img":""},{"c":"event","k":"大会速報","n":"関ケ原合戦2026 速報","d":"対抗戦形式の大会結果とポイントを、当日その場でスマホから見られる速報ページ。","u":"https://dodge-taikaisokuhou-sekigahara2026.vercel.app/","img":""},{"c":"event","k":"大会速報","n":"ドッジボール大会速報 試作","d":"速報サイトの仕組みを試すために作り、仲間内の大会で実際に使った試作版。","u":"","img":""},{"c":"event","k":"大会速報","n":"ぴょこたんカップ2026 速報","d":"県内大会の試合結果を、その場でスマホから見られる速報ページ。","u":"https://kobudodge51.github.io/pyoko2026/","img":""},{"c":"event","k":"大会速報","n":"Re:RISE CUP 2026 速報","d":"U-15部門の大会結果を、当日その場でスマホから見られる速報ページ。実際の大会で運用しました。","u":"https://kobudodge51.github.io/rerise2026/","img":""},{"c":"event","k":"大会速報","n":"第8回 JK杯 速報（バレーボール）","d":"対戦表、リーグ表、トーナメント表と結果を、参加者がスマホで見られるページ。","u":"https://kobudodge51.github.io/jkcup8/","img":""},{"c":"event","k":"試合用タイマー","n":"マルチボール用タイマー","d":"試合時間とセット時間の2つを同時に計る、マルチボール用のタイマー。","u":"https://kobudodge51.github.io/multiball-timer/","img":""},{"c":"event","k":"ルール確認アプリ","n":"ドッジボール競技規則 確認アプリ","d":"公式ルールをページをめくって読める電子書籍版。検索と○×問題集が付いています。","u":"","img":""},{"c":"event","k":"試合分析","n":"ドッジボール試合分析アプリ","d":"試合のプレーを記録して、数字で振り返るための分析画面。","u":"","img":""},{"c":"event","k":"座席表","n":"大会の座席表","d":"大会当日にチームの席がすぐ分かる座席表。","u":"","img":""},{"c":"game","k":"チーム育成RPG","n":"DODGE QUEST","d":"小学生ドッジボールチームを育てるスマホRPG。16タイプ診断のキャラクターが試合の展開を左右します。","u":"https://www.dodge-quest-hikari.com/","img":""},{"c":"game","k":"選手育成サクセス","n":"DODGE SUCCESS","d":"選手1人を練習とイベントで成長させ、全国優勝を目指すゲーム。経験点を割り振って能力を伸ばします。","u":"https://dodge-success.vercel.app","img":""},{"c":"game","k":"すごろく×クラブ経営","n":"DODGEBALL BOARD","d":"すごろくを進めながら小学生クラブを経営する、スマホ縦画面のゲーム。","u":"","img":""},{"c":"game","k":"無料Web診断","n":"DODGE ATTACK 16 TYPES","d":"40問に答えると、攻撃時の考え方が16タイプで分かる診断。全国の結果を集計する管理画面付きです。","u":"https://dodge-attack-16-types.vercel.app","img":""},{"c":"game","k":"地域の仮想世界","n":"夜空まち","d":"商店街の町おこしに集まるボランティアのための、スマホで見られる仮想の街。","u":"","img":""}];</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS={all:'すべて',site:'Webサイト',app:'アプリ・システム',event:'大会・競技',game:'ゲーム・診断'};
+const cnt=c=>W.filter(w=>w.c===c).length;
+$('tot').textContent=W.length;
+$('nums').innerHTML=['site','app','event','game'].map(c=>`<div><b>${cnt(c)}</b><span>${CATS[c]}</span></div>`).join('');
+$('pts').innerHTML=[
+['ic-site','Website','お店・団体のホームページ','接骨院、美容院、サロン、競技団体のサイトを作ります。'],
+['ic-booking','Booking','予約と空き状況の管理','空き枠がひと目で分かる予約画面と、管理画面を作ります。'],
+['ic-team','Team app','チーム・社内の連絡アプリ','予定、出欠、連絡をまとめ、チームカラーに仕立てます。'],
+['ic-event','Live score','大会の速報と運営ツール','速報、グッズ販売、タイマー、ルール確認を作ります。'],
+['ic-game','Game','スマホで遊べるゲーム','育成RPG、サクセス、すごろくまで作ります。'],
+['ic-quiz','Diagnosis','Web診断と集計','質問に答えると結果が出る診断と、集計画面を作ります。']
+].map(([ic,e,t,d])=>`<li><div class="top"><img src="icons/${ic}.png" alt="" width="64" height="64"><span class="en">${e}</span></div><h3 class="serif">${t}</h3><p>${d}</p></li>`).join('');
+const P=[['team-app-pick.png','ドッジボールチーム連絡アプリ','予定・出欠・連絡・送迎をひとつに。チームごとに仕立てます。','https://hikari-portfolio-wine.vercel.app/team-app.html'],
+['bk/booking-pick.jpg','サロン向け予約管理システム','24時間ネット予約から顧客管理、売上の確認まで。','https://hikari-portfolio-wine.vercel.app/booking-app.html'],
+['sk/sokuhou-pick.jpg','ドッジボール大会速報サイト','本部で入れた結果が、その場でみんなのスマホへ。','https://hikari-portfolio-wine.vercel.app/sokuhou.html']];
+const rail=$('rail');
+rail.innerHTML=P.map(([i,t,d,u])=>`<div class="card"><div class="ph"><img src="${i}" alt="${t}の画面"></div><h3 class="serif">${t}</h3><p>${d}</p><a href="${u}">特設ページを見る →</a></div>`).join('');
+const cards=[...rail.children];let cur=0;
+const go=n=>{cur=(n+cards.length)%cards.length;cards[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+const railObs=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('cur',e.intersectionRatio>.6)),{root:rail,threshold:[.6]});
+cards.forEach(c=>railObs.observe(c));cards[0].classList.add('cur');
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+rail.addEventListener('scroll',()=>{const m=rail.scrollLeft+rail.clientWidth/2;cur=cards.reduce((b,c,i)=>Math.abs(c.offsetLeft+c.offsetWidth/2-m)<Math.abs(cards[b].offsetLeft+cards[b].offsetWidth/2-m)?i:b,0)},{passive:true});
+const G=["feat/f-home.jpg", "sk/s-result.jpg", "bk/m-book.jpg", "feat/f-cal.jpg", "sk/o-kakei.jpg", "bk/m-list.jpg", "feat/f-msg.jpg", "sk/s-league.jpg", "bk/m-cust.jpg", "feat/f-mem.jpg", "sk/s-tour.jpg", "bk/m-sales.jpg", "sk/o-rerise.jpg", "feat/f-news.jpg"];
+$('track').innerHTML=[...G,...G].map(g=>`<img src="${g}" alt="" loading="lazy">`).join('');
+let sel='all';
+const draw=()=>{const L=W.filter(w=>sel==='all'||w.c===sel);
+$('tab').innerHTML=Object.entries(CATS).map(([k,v])=>`<li><button class="${k===sel?'sel':''}" data-k="${k}">${v}</button></li>`).join('');
+$('list').style.animation='none';$('list').offsetHeight;$('list').style.animation='';
+$('list').innerHTML=L.map(w=>{const src=w.img||(w.u?'https://s0.wp.com/mshots/v1/'+encodeURIComponent(w.u)+'?w=640&h=400':'');
+const th=`<div class="th"><span>${esc(w.n)}</span>${src?`<img src="${esc(src)}" alt="${esc(w.n)}の画面" loading="lazy" onerror="this.remove()">`:''}</div>`;
+const meta=`<div class="meta"><b>${esc(w.n)}<small>${esc(w.k)}</small></b>${w.u?'<span class="go">見る</span>':'<span class="only">紹介のみ</span>'}</div><p class="d">${esc(w.d)}</p>`;
+return w.u?`<a class="w" href="${esc(w.u)}">${th}${meta}</a>`:`<div class="w">${th}${meta}</div>`}).join('')};
+$('tab').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=b.dataset.k;draw()}});draw();
+const sl=[...document.querySelectorAll('.hero .sl')],dots=[...document.querySelectorAll('.dots i')];let h=0;
+setInterval(()=>{sl[h].classList.remove('on');dots[h].classList.remove('on');h=(h+1)%sl.length;sl[h].classList.add('on');dots[h].classList.add('on')},5000);
+const ivObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('fire');ivObs.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.iv').forEach(el=>ivObs.observe(el));
+const hd=$('hd');addEventListener('scroll',()=>hd.classList.toggle('on',scrollY>80),{passive:true});
+}
+</script>
+</body>
+</html>
