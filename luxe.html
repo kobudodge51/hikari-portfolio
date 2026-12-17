@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;500;700&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f0ec);--sub:light-dark(#666,#a9a6a0);--line:light-dark(#ddd,#333);--alt:light-dark(#f5f4f1,#1a1a1a);--band:light-dark(rgba(255,255,255,.9),rgba(17,17,17,.82))}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f0ec);--sub:light-dark(#666,#a9a6a0);--line:light-dark(#ddd,#333);--alt:light-dark(#f5f4f1,#1a1a1a);--em:#0f5c55;--tf:#81d8d0;--bu:#7a1f35;--nv:#14224f;--gd:#c9a24a;--pl:#4b2a5e;--iv2:light-dark(#f6f1e7,#17150f);--band:light-dark(rgba(255,255,255,.9),rgba(17,17,17,.82))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.6 "Noto Sans JP","Yu Gothic",sans-serif;letter-spacing:.04em;overflow-x:clip}
@@ -204,6 +204,58 @@ footer{background:#111;color:#77746e;text-align:center;font-size:11px;padding:0 
 <footer class="en">HIKARI PARTNERS ／ GIFU</footer>
 <p class="note">デザイン比較用の試作です。作品データは現在のポートフォリオと同じものです。</p>
 
+<style>
+/* 多彩な配色：エメラルド・バーガンディ・ネイビー・ゴールド・ティファニー */
+.sec h2 .serif{color:var(--gd)}
+.sec h2::after{background:linear-gradient(var(--gd),transparent)}
+.gold,header .cta,.hero .copy a{background:linear-gradient(100deg,#f0d896,#c9a24a 50%,#9c7a2c);color:#111}
+header .cta::after,.hero .copy a::after{background:#111}
+.dots i.on{background:var(--gd)}
+.hero{background:radial-gradient(55% 70% at 82% 18%,rgba(201,162,74,.28),transparent 62%),radial-gradient(50% 60% at 8% 92%,rgba(15,92,85,.6),transparent 62%),radial-gradient(40% 50% at 50% 110%,rgba(122,31,53,.45),transparent 70%),#0b0b0b}
+.nums{border:0;gap:6px}
+.nums div{border:0;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.nums span{color:rgba(255,255,255,.8)}
+.nums div:nth-child(1){background:linear-gradient(140deg,#178276,#0f5c55)}
+.nums div:nth-child(2){background:linear-gradient(140deg,#9a2d48,#7a1f35)}
+.nums div:nth-child(3){background:linear-gradient(140deg,#24387a,#14224f)}
+.nums div:nth-child(4){background:linear-gradient(140deg,#f0d896,#c9a24a);color:#111}.nums div:nth-child(4) span{color:#3a2c0c}
+.concept h3{background:linear-gradient(100deg,var(--em),var(--nv) 60%,var(--bu));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gal{background:var(--iv2);padding-top:40px}
+.points{background:linear-gradient(160deg,#126b62,#0b3b37 70%,#0a2e2b)}
+.points h2 .en{color:#fff}.points h2::after{background:linear-gradient(var(--tf),transparent)}
+.pts{gap:8px}
+.pts li{border-top:3px solid var(--c,#c9a24a);color:#111;background:#fff}
+.pts li .en{color:var(--c)}.pts li p{color:#666}
+.pts li:nth-child(1){--c:#0f5c55}.pts li:nth-child(2){--c:#7a1f35}.pts li:nth-child(3){--c:#2a8f86}.pts li:nth-child(4){--c:#14224f}.pts li:nth-child(5){--c:#4b2a5e}.pts li:nth-child(6){--c:#b08a33}
+.pick{background:var(--iv2)}
+.pick .card:nth-child(1) .ph{background:radial-gradient(70% 80% at 80% 10%,rgba(201,162,74,.35),transparent 60%),#0b0b0b}
+.pick .card:nth-child(2) .ph{background:linear-gradient(140deg,#f6e3dc,#d9a3a0 60%,#8c4a5a)}
+.pick .card:nth-child(3) .ph{background:radial-gradient(60% 70% at 85% 10%,rgba(255,210,63,.35),transparent 60%),linear-gradient(160deg,#1c2a63,#0b1230)}
+.pick .card h3{padding-left:12px;border-left:3px solid var(--k)}
+.pick .card:nth-child(1){--k:#c9a24a}.pick .card:nth-child(2){--k:#b76e79}.pick .card:nth-child(3){--k:#ffd23f}
+.pick .card a{border-color:var(--k)}
+.arrows button{border-color:var(--gd);color:var(--gd)}.arrows button:hover{background:var(--gd);color:#111}
+.w{--k:#111}
+.w[data-c=site]{--k:#0f5c55;--k2:#0a3532}.w[data-c=app]{--k:#7a1f35;--k2:#3d0f1b}.w[data-c=event]{--k:#14224f;--k2:#0a1230}.w[data-c=game]{--k:#4b2a5e;--k2:#241330}
+.list .th{background:linear-gradient(135deg,var(--k),var(--k2,#111))}
+.list .th span::after{background:var(--gd);opacity:1}
+.list small{display:table;color:#fff;background:var(--k);padding:0 8px;margin-top:5px}
+.list .meta{border-bottom-color:var(--k)}
+.list a .go::after{background:var(--k)}
+.works .tab button.sel{color:#fff;border-color:transparent;background:#111}
+.works .tab button.sel[data-k=site]{background:var(--em)}.works .tab button.sel[data-k=app]{background:var(--bu)}.works .tab button.sel[data-k=event]{background:var(--nv)}.works .tab button.sel[data-k=game]{background:var(--pl)}
+.total b{color:var(--gd)}
+.flow{background:linear-gradient(160deg,#1c2a63,#0f1838 60%,#2a0f2a);color:#eef0f6}
+.flow h2 .en{color:#fff}
+.steps div{border-left-color:rgba(201,162,74,.5)}
+.steps .en{color:var(--gd)!important}.steps p{color:#b9bfd3!important}
+.steps .sic{background:#fff;border-radius:50%;padding:7px;width:52px!important;height:52px!important}
+.contact{background:radial-gradient(50% 80% at 0% 100%,rgba(15,92,85,.55),transparent 60%),radial-gradient(50% 80% at 100% 0%,rgba(122,31,53,.6),transparent 60%),#111}
+.contact h2 .en{color:#fff}
+.contact a{border:0;background:linear-gradient(100deg,#f0d896,#c9a24a 50%,#9c7a2c);color:#111}
+.contact a:hover{filter:brightness(1.08);background:linear-gradient(100deg,#f0d896,#c9a24a 50%,#9c7a2c);color:#111}
+footer{background:#111}
+</style>
 <script>const W=[{"c":"site","k":"競技団体の公式サイト","n":"岐阜県ドッジボール協会 HPリニューアル","d":"登録チームの紹介と年間の大会予定をまとめた、県協会の公式サイトを作り直しました。","u":"https://gifu-dodgeball-hp.vercel.app","img":""},{"c":"site","k":"全国ポータル","n":"DODGE PORTAL","d":"全国の大会予定、協会リンク、コラム、掲示板を集めるポータルサイト。夜のアリーナがテーマです。","u":"https://dodge-portal.vercel.app","img":""},{"c":"site","k":"選手の特設サイト","n":"中村光一 No.11 特設サイト","d":"ドッジボール日本代表選手の紹介とスポンサー紹介のページ。実績、写真、活動記録を掲載しています。","u":"https://koichi-nakamura-11-japan2026.vercel.app/","img":""},{"c":"site","k":"保険代理店のHP","n":"ひかりパートナーズ","d":"保険代理店ひかりパートナーズのホームページ。取り扱う保険と相談の流れを紹介しています。","u":"","img":""},{"c":"site","k":"美容院のWebページ","n":"岐阜の美容院","d":"Instagramの雰囲気に合わせて作った美容院のページ。検索やGoogleマップでの見つかりやすさも考えています。","u":"","img":""},{"c":"site","k":"接骨院のHP","n":"笠松町の接骨院","d":"施術内容、料金、アクセスを1ページにまとめた接骨院のホームページ。","u":"","img":""},{"c":"site","k":"新規開業のHP","n":"大垣市の接骨院","d":"新しく開業する接骨院のホームページ。予約ページを埋め込む前提で作っています。","u":"","img":""},{"c":"site","k":"サロンの見本サイト","n":"リラクゼーションサロン","d":"個人サロンへの提案用に作った、紹介ページと予約の見本。","u":"","img":""},{"c":"site","k":"教室の体験案内","n":"学習教室の体験ページ","d":"子ども向け教室の体験申し込みページと、曜日ごとの空き状況を見られる画面。","u":"","img":""},{"c":"site","k":"飲食店の紹介ページ","n":"岐阜駅前の居酒屋","d":"集客支援の一環で作った、居酒屋の紹介ページ。","u":"","img":""},{"c":"site","k":"商品紹介ページ","n":"スポーツ向けマッサージオイル","d":"スポーツで疲れた身体に向けた2種類のオイルを、高級ホテルのような雰囲気で紹介するページ。","u":"","img":""},{"c":"site","k":"競技の入口ページ","n":"はじめてのドッジボール","d":"はじめての人に競技の魅力を伝え、近くのチームと大会へ案内するページ。","u":"","img":""},{"c":"app","k":"予約管理システム","n":"サロン向け予約管理システム","d":"24時間ネット予約から、予約・来店管理、顧客リスト、売上の確認までひとつにまとめた予約システム。","u":"https://yoyakukanri-mihon-page.vercel.app","img":""},{"c":"app","k":"予約管理システム","n":"接骨院の予約管理システム","d":"空き枠がひと目で分かる予約画面と、院長がPCとスマホで予約を管理できる画面。","u":"","img":""},{"c":"app","k":"チーム連絡アプリ","n":"ドッジボールチーム連絡アプリ","d":"予定、出欠、連絡、送迎をまとめるアプリ。チームカラーとロゴに合わせて、複数のチームに仕立てています。","u":"","img":"team-app.png"},{"c":"app","k":"勤怠管理システム","n":"運送会社の勤怠管理システム","d":"ドライバーの拘束時間・運転時間・休憩を記録し、月ごとの勤怠をまとめる運送業向けのシステム。","u":"","img":""},{"c":"app","k":"仮の運営パターン","n":"解体業 社内連絡アプリ","d":"現場で使う連絡とスケジュール管理のアプリ。サンプルデータで動く運営パターンの例です。","u":"","img":""},{"c":"app","k":"仮の運営パターン","n":"サウナ施設の管理システム","d":"シフト、給与、経費、在庫を管理するシステム。名前と数字はすべて架空の運営パターンの例です。","u":"","img":""},{"c":"event","k":"公式グッズ販売","n":"HIMARAYA CUP 2026 グッズ販売","d":"チーム単位の注文、確認メール、入金管理、帳票のPDF出力までできる大会グッズの販売サイト。","u":"https://himarayacup2026.vercel.app/","img":""},{"c":"event","k":"大会速報","n":"第13回 全日本女子総合選手権 速報","d":"全国大会の試合結果と順位を、その場でスマホから見られる速報ページ。","u":"https://13th-zenjo-shiga.vercel.app/","img":""},{"c":"event","k":"大会速報","n":"世界ドッジボール選手権 BANGKOK 2026 速報","d":"世界大会の対戦表・リーグ・トーナメントを、国旗つきで見られる速報ページ。","u":"https://dodge-taikaisokuhou-wdc2026-bangkok.vercel.app/","img":""},{"c":"app","k":"遠征ガイド","n":"世界選手権 遠征ガイドアプリ","d":"日本代表男子チームで、世界選手権のバンコク遠征中に使っていた日程・会場・連絡のガイドアプリ。","u":"","img":"wdc-guide.png"},{"c":"event","k":"大会速報","n":"第12回 全日本女子総合選手権 速報","d":"全国大会の試合結果を、その場でスマホから見られる速報ページ。","u":"https://kobudodge51.github.io/zennihon-joshi12/","img":""},{"c":"event","k":"大会速報","n":"頂上決戦2026 速報","d":"大会当日の試合結果を、その場でスマホから見られる速報ページ。","u":"https://kobudodge51.github.io/choujou2026/","img":""},{"c":"event","k":"大会速報","n":"第19回 霞渓杯 速報","d":"県内大会の試合結果を、当日その場でスマホから見られる速報ページ。","u":"https://dodge-taikaisokuhou-kakei2026.vercel.app","img":""},{"c":"event","k":"大会速報","n":"関ケ原合戦2026 速報","d":"対抗戦形式の大会結果とポイントを、当日その場でスマホから見られる速報ページ。","u":"https://dodge-taikaisokuhou-sekigahara2026.vercel.app/","img":""},{"c":"event","k":"大会速報","n":"ドッジボール大会速報 試作","d":"速報サイトの仕組みを試すために作り、仲間内の大会で実際に使った試作版。","u":"","img":""},{"c":"event","k":"大会速報","n":"ぴょこたんカップ2026 速報","d":"県内大会の試合結果を、その場でスマホから見られる速報ページ。","u":"https://kobudodge51.github.io/pyoko2026/","img":""},{"c":"event","k":"大会速報","n":"Re:RISE CUP 2026 速報","d":"U-15部門の大会結果を、当日その場でスマホから見られる速報ページ。実際の大会で運用しました。","u":"https://kobudodge51.github.io/rerise2026/","img":""},{"c":"event","k":"大会速報","n":"第8回 JK杯 速報（バレーボール）","d":"対戦表、リーグ表、トーナメント表と結果を、参加者がスマホで見られるページ。","u":"https://kobudodge51.github.io/jkcup8/","img":""},{"c":"event","k":"試合用タイマー","n":"マルチボール用タイマー","d":"試合時間とセット時間の2つを同時に計る、マルチボール用のタイマー。","u":"https://kobudodge51.github.io/multiball-timer/","img":""},{"c":"event","k":"ルール確認アプリ","n":"ドッジボール競技規則 確認アプリ","d":"公式ルールをページをめくって読める電子書籍版。検索と○×問題集が付いています。","u":"","img":""},{"c":"event","k":"試合分析","n":"ドッジボール試合分析アプリ","d":"試合のプレーを記録して、数字で振り返るための分析画面。","u":"","img":""},{"c":"event","k":"座席表","n":"大会の座席表","d":"大会当日にチームの席がすぐ分かる座席表。","u":"","img":""},{"c":"game","k":"チーム育成RPG","n":"DODGE QUEST","d":"小学生ドッジボールチームを育てるスマホRPG。16タイプ診断のキャラクターが試合の展開を左右します。","u":"https://www.dodge-quest-hikari.com/","img":""},{"c":"game","k":"選手育成サクセス","n":"DODGE SUCCESS","d":"選手1人を練習とイベントで成長させ、全国優勝を目指すゲーム。経験点を割り振って能力を伸ばします。","u":"https://dodge-success.vercel.app","img":""},{"c":"game","k":"すごろく×クラブ経営","n":"DODGEBALL BOARD","d":"すごろくを進めながら小学生クラブを経営する、スマホ縦画面のゲーム。","u":"","img":""},{"c":"game","k":"無料Web診断","n":"DODGE ATTACK 16 TYPES","d":"40問に答えると、攻撃時の考え方が16タイプで分かる診断。全国の結果を集計する管理画面付きです。","u":"https://dodge-attack-16-types.vercel.app","img":""},{"c":"game","k":"地域の仮想世界","n":"夜空まち","d":"商店街の町おこしに集まるボランティアのための、スマホで見られる仮想の街。","u":"","img":""}];</script>
 <script>
 {
@@ -238,10 +290,10 @@ let sel='all';
 const draw=()=>{const L=W.filter(w=>sel==='all'||w.c===sel);
 $('tab').innerHTML=Object.entries(CATS).map(([k,v])=>`<li><button class="${k===sel?'sel':''}" data-k="${k}">${v}</button></li>`).join('');
 $('list').style.animation='none';$('list').offsetHeight;$('list').style.animation='';
-$('list').innerHTML=L.map(w=>{const src=w.img||(w.u?'https://s0.wp.com/mshots/v1/'+encodeURIComponent(w.u)+'?w=640&h=400':'');
+$('list').innerHTML=L.map(w=>{const dc=`data-c="${w.c}"`;const src=w.img||(w.u?'https://s0.wp.com/mshots/v1/'+encodeURIComponent(w.u)+'?w=640&h=400':'');
 const th=`<div class="th"><span>${esc(w.n)}</span>${src?`<img src="${esc(src)}" alt="${esc(w.n)}の画面" loading="lazy" onerror="this.remove()">`:''}</div>`;
 const meta=`<div class="meta"><b>${esc(w.n)}<small>${esc(w.k)}</small></b>${w.u?'<span class="go">見る</span>':'<span class="only">紹介のみ</span>'}</div><p class="d">${esc(w.d)}</p>`;
-return w.u?`<a class="w" href="${esc(w.u)}">${th}${meta}</a>`:`<div class="w">${th}${meta}</div>`}).join('')};
+return w.u?`<a class="w" ${dc} href="${esc(w.u)}">${th}${meta}</a>`:`<div class="w" ${dc}>${th}${meta}</div>`}).join('')};
 $('tab').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=b.dataset.k;draw()}});draw();
 const sl=[...document.querySelectorAll('.hero .sl')],dots=[...document.querySelectorAll('.dots i')];let h=0;
 setInterval(()=>{sl[h].classList.remove('on');dots[h].classList.remove('on');h=(h+1)%sl.length;sl[h].classList.add('on');dots[h].classList.add('on')},5000);
