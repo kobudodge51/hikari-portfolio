@@ -1,432 +1,281 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="岐阜の保険代理店ひかりパートナーズが作った、Webサイト・管理システム・アプリ・ゲームの制作実績です。">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="apple-mobile-web-app-title" content="HIKARI">
-<meta name="theme-color" content="#0f8a7c">
+<meta name="theme-color" content="#0b0b0b">
 <title>ひかりパートナーズ 制作実績</title>
+<meta name="claude:search" content="ひかりパートナーズの制作実績ポートフォリオを、明朝体とエメラルド・バーガンディ・ネイビー・ゴールドの配色で高級感のあるデザインにした試作ページ。実際に作ったサイトのトップ画像が流れるヒーロー、作れるもの、おすすめの制作、画像付きの作品一覧、作り方があります。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Noto+Sans+JP:wght@400;500&family=Cormorant+Garamond:wght@500;600&display=swap">
 <style>
-/* Layout: 乾いたオリーブカーキの地に、幾何学模様を薄く散らす。象牙色のパネルではっきり区切り、詰めた組版で1画面の情報量を増やす */
-:root{
-  --bg1:#3fb8ab; --bg2:#4fc1b5; --bg3:#0e7d70; --tile:#0b5e56;
-  --ivory:#ffffff; --card:#ffffff; --ink:#0d2b29; --ink2:#355754; --muted:#6c8784; --hair:#d4ece8;
-  --on:#ffffff; --on2:#f1fbf9;
-  --khaki:#0f8a7c; --olive:#0b6b60; --brass:#c9a24a; --gold:#ffe39a; --rust:#c9a24a; --teal:#0f8a7c; --sky:#81d8d0;
-  --grad:linear-gradient(110deg,#81d8d0 0%,#2cb5a3 30%,#0b8a77 52%,#c9a24a 78%,#f3d98b 100%);
-  --grad-soft:linear-gradient(110deg,rgba(129,216,208,.22),rgba(15,138,124,.12),rgba(201,162,74,.16));
-  --display:"Big Shoulders Display","Arial Narrow",sans-serif;
-  --head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
-  --body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:radial-gradient(900px 520px at 85% -5%,rgba(255,227,154,.45),transparent 60%),radial-gradient(700px 420px at 55% 0%,rgba(129,216,208,.55),transparent 65%),linear-gradient(160deg,var(--bg1) 0%,#2aa898 25%,#36b3a5 50%,#16917f 75%,var(--bg3) 100%) fixed;color:var(--on);font-family:var(--body);font-size:14px;line-height:1.5;font-feature-settings:"palt";overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg2)}
-.geo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.geo::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 1.2px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 70%);mask-image:linear-gradient(180deg,#000 0%,transparent 70%)}
-.geo svg{position:absolute;inset:0;width:100%;height:100%}
-.geo .spin{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
-.geo .bob{animation:bob 9s ease-in-out infinite alternate}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes bob{to{transform:translateY(18px)}}
-a{color:inherit}
-h1,h2,h3,p{margin:0}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(11,94,86,.62);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2)}
-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--grad)}
-.hin{display:flex;align-items:center;gap:12px;min-height:50px}
-.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
-.logo img{height:32px;width:auto;border-radius:6px}
-.logo span{font-family:var(--display);font-weight:900;font-size:1.25rem;letter-spacing:.03em;line-height:1}
-.logo b{color:var(--gold);margin-left:3px}
-.tabs{display:flex;margin-left:auto}
-.tabs a{position:relative;color:var(--on2);padding:6px 10px;font-family:var(--head);font-weight:700;font-size:.85rem;text-decoration:none}
-.tabs a::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;background:var(--grad);transform:scaleX(0);transition:transform .2s}
-.tabs a:hover{color:var(--on)}.tabs a:hover::after{transform:scaleX(1)}
-
-.hero{padding-block:22px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:14px 28px;align-items:end}
-.hero{position:relative}
-.hero::before{content:"";position:absolute;left:-40px;top:-10px;width:min(620px,90%);height:240px;background:radial-gradient(closest-side,rgba(8,80,72,.22),transparent);pointer-events:none;z-index:-1}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 10px;border-radius:999px;font-family:var(--display);font-weight:900;font-size:.9rem;letter-spacing:.12em;color:#0b3833;background:linear-gradient(180deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 52%),linear-gradient(100deg,#ffffff,#ffe39a 50%,#e3b85a);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px -6px rgba(8,80,72,.5)}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 0 10px #fff;animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,255,255,0),0 0 16px #fff}}
-.jtitle{font-family:var(--head);font-weight:900;font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.16;letter-spacing:-.01em;margin-top:10px;background:linear-gradient(180deg,#ffffff 0%,#ffffff 50%,#dff6f2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(8,80,72,.35)) drop-shadow(0 8px 20px rgba(8,80,72,.3))}
-.jtitle span{position:relative;display:inline-block;background:linear-gradient(100deg,#fff6d2 0%,#ffe39a 25%,#e3b85a 50%,#ffe39a 75%,#fff6d2 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 14px rgba(255,214,120,.65))}
-@keyframes flow{to{background-position:220% 0}}
-.bio{color:var(--on);max-width:44em;margin-top:10px;font-size:.88rem;line-height:1.55;text-shadow:0 1px 2px rgba(8,80,72,.45)}
-.stbox{display:flex;flex-direction:column;gap:8px;min-width:0}
-.grand{margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;border-radius:16px;color:#0b0c0e;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 55%),linear-gradient(105deg,#fff6d6,#f6e27a 30%,#d4af37 65%,#a07a1c);box-shadow:0 12px 26px -14px rgba(120,90,10,.7),inset 0 1px 0 rgba(255,255,255,.8)}
-.grand span{font-family:var(--head);font-weight:900;font-size:.85rem;letter-spacing:.04em}
-.grand strong{font-family:var(--head);font-weight:900;font-size:.95rem;display:flex;align-items:baseline;gap:4px}
-.grand b{font-family:var(--display);font-size:2.4rem;line-height:1}
-.wtotal{margin-left:auto;display:inline-flex;align-items:baseline;gap:3px;padding:2px 12px;border-radius:999px;font-family:var(--head);font-weight:900;font-size:.8rem;color:#0b0c0e;background:linear-gradient(100deg,#f6e27a,#d4af37 55%,#a07a1c)}
-.wtotal b{font-family:var(--display);font-size:1.2rem;line-height:1}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.stats button{position:relative;overflow:hidden;display:flex;align-items:baseline;gap:8px;text-align:left;border-radius:14px;padding:10px 12px;cursor:pointer;border:1.5px solid transparent;
-  background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 52%) padding-box,linear-gradient(160deg,#0f9a88 0%,#0a5d55 100%) padding-box,linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,210,122,.8) 45%,rgba(129,216,208,.9)) border-box;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 22px -12px rgba(8,80,72,.6);transition:transform .18s,box-shadow .18s}
-.stats button::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sheen 4.5s ease-in-out infinite}
-.stats button:nth-child(2)::after{animation-delay:.6s}.stats button:nth-child(3)::after{animation-delay:1.2s}.stats button:nth-child(4)::after{animation-delay:1.8s}
-@keyframes sheen{0%,60%{left:-60%}100%{left:130%}}
-.stats button:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 16px 28px -12px rgba(201,162,74,.7)}
-.stats b{display:block;font-family:var(--display);font-size:2.2rem;line-height:1;background:linear-gradient(180deg,#fffbe6 0%,#ffe39a 50%,#d9ac4c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(90,70,20,.35));font-variant-numeric:tabular-nums}
-.stats span{font-family:var(--head);font-weight:900;font-size:.76rem;color:var(--on);line-height:1.3;white-space:nowrap;text-shadow:0 1px 2px rgba(8,80,72,.45)}
-
-.panel{position:relative;background:var(--ivory);border-radius:18px;padding:16px 18px;margin-bottom:12px;color:var(--ink);box-shadow:0 18px 40px -24px rgba(6,70,64,.6),0 0 0 1px rgba(255,255,255,.6) inset;overflow:hidden}
-.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
-.panel::after{content:"";position:absolute;right:14px;top:12px;width:40px;height:48px;background:url(logo.png) center/contain no-repeat;opacity:.14;pointer-events:none}
-h2{font-family:var(--head);font-weight:900;font-size:1.02rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:var(--ink);letter-spacing:-.01em}
-h2 em{font-style:normal;font-family:var(--display);font-size:1.4rem;letter-spacing:.03em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.note{color:var(--ink2);font-size:.78rem;line-height:1.5;margin-top:3px;max-width:60em}
-
-.can{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
-.can div{border-radius:10px;padding:8px 12px;background:var(--grad-soft),var(--card);border:1px solid var(--hair);min-width:0}
-.can b{display:block;font-family:var(--head);font-weight:900;font-size:.88rem;color:var(--ink);line-height:1.35}
-.can span{display:block;font-size:.76rem;color:var(--ink2);line-height:1.45;margin-top:1px}
-
-.bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.pill{border:1px solid var(--hair);background:var(--card);color:var(--ink);border-radius:999px;padding:3px 12px;font-family:var(--head);font-weight:900;font-size:.8rem;cursor:pointer;min-height:32px;transition:border-color .15s}
-.pill i{font-style:normal;font-family:var(--display);font-size:1rem;margin-left:5px;color:var(--khaki)}
-.pill:hover{border-color:var(--khaki)}
-.pill[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#fff;text-shadow:0 1px 2px rgba(8,80,72,.5)}
-.pill[aria-pressed="true"] i{color:#fff}
-.grid{display:grid;gap:8px;margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr))}
-.work{position:relative;display:flex;flex-direction:column;gap:3px;background:var(--card);border:1px solid var(--hair);border-radius:12px;padding:10px 12px 10px 14px;min-width:0;overflow:hidden;transition:transform .16s,box-shadow .16s}
-.work::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad)}
-.work.on:hover{transform:translateY(-3px);box-shadow:0 12px 24px -16px rgba(11,107,96,.6)}
-.work.off{background:#f6fbfa}
-.work.off::before{background:var(--hair)}
-.top-row{display:flex;align-items:center;gap:6px}
-.kind{font-family:var(--head);font-weight:900;font-size:.66rem;padding:1px 8px;border-radius:999px;background:var(--grad-soft);color:var(--olive)}
-.name{font-family:var(--head);font-weight:900;font-size:.95rem;line-height:1.3;overflow-wrap:anywhere;color:var(--ink);letter-spacing:-.01em}
-.work p{font-size:.76rem;color:var(--ink2);line-height:1.45}
-.links{margin-top:auto;padding-top:5px}
-.btn{display:inline-flex;align-items:center;gap:5px;padding:4px 14px;min-height:32px;border-radius:999px;font-family:var(--head);font-weight:900;font-size:.78rem;text-decoration:none;color:#0b3833;background:linear-gradient(110deg,#a6e6df 0%,#81d8d0 30%,#f3d98b 70%,#a6e6df 100%);background-size:200% 100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -8px rgba(11,107,96,.7);transition:background-position .35s,transform .12s}
-.btn:hover{background-position:100% 0}
-.btn:active{transform:translateY(1px)}
-.only{display:inline-flex;align-items:center;min-height:26px;font-family:var(--head);font-weight:700;font-size:.7rem;color:var(--muted);border:1px dashed #b9dcd7;border-radius:999px;padding:0 10px}
-
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
-.step{border-radius:10px;padding:8px 12px;background:var(--card);border:1px solid var(--hair);min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center}
-.step b{grid-row:span 2;font-family:var(--display);font-size:1.6rem;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.step h3{font-family:var(--head);font-weight:900;font-size:.88rem;color:var(--ink);line-height:1.3}
-.step p{font-size:.74rem;color:var(--ink2);line-height:1.4}
-.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))!important}
-.work{flex-direction:column!important;gap:8px!important;padding:8px 8px 10px!important;align-items:stretch}
-.work::before{display:none}
-.thumb{position:relative;flex:none;width:100%;aspect-ratio:16/10;border-radius:9px;overflow:hidden;display:block;text-decoration:none;box-shadow:0 0 0 1px var(--hair),0 6px 14px -10px rgba(8,80,72,.6)}
-.thumb .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;padding:8px 9px;color:#fff;background:radial-gradient(circle at 85% 15%,rgba(255,227,154,.55),transparent 45%),linear-gradient(135deg,#81d8d0,#0f8a7c 60%,#0b5e56)}
-.thumb.c-app .ph{background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.5),transparent 45%),linear-gradient(135deg,#a6e6df,#2cb5a3 55%,#c9a24a)}
-.thumb.c-event .ph{background:radial-gradient(circle at 85% 15%,rgba(129,216,208,.6),transparent 45%),linear-gradient(135deg,#f3d98b,#c9a24a 55%,#0f8a7c)}
-.thumb.c-game .ph{background:radial-gradient(circle at 85% 15%,rgba(255,227,154,.6),transparent 45%),linear-gradient(135deg,#0b5e56,#0f8a7c 50%,#81d8d0)}
-.thumb .ph::before{content:"";position:absolute;right:-14px;top:-14px;width:56px;height:56px;border:2px solid rgba(255,255,255,.45);border-radius:50%}
-.thumb .ph b{font-family:var(--head);font-weight:900;font-size:.8rem;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.25);overflow-wrap:anywhere}
-.thumb .ph small{font-size:.6rem;opacity:.9}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:#fff;transition:transform .35s}
-.work.on:hover .thumb img{transform:scale(1.05)}
-.body{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;flex:1;padding:0 4px}
-.thumb .ph b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.work.off .thumb{opacity:.85}
-
-@media (max-width:600px){
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
-.work{flex-direction:column!important;padding:6px 6px 8px!important;gap:6px!important}
-.thumb{flex:none!important;max-width:none;width:100%}
-.body{gap:2px}
-.work .kind{font-size:.6rem;padding:1px 6px}
-.name{font-size:.8rem!important;line-height:1.3}
-.work p{font-size:.68rem!important;line-height:1.4!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.links{padding-top:3px}
-.btn{font-size:.68rem!important;padding:2px 10px!important;min-height:30px!important}
-.only{font-size:.62rem;min-height:22px;padding:0 8px}
-.thumb .ph b{font-size:.72rem}
-}
-.feat{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:14px;padding:16px;border-radius:22px;color:#e9edf1;background:radial-gradient(520px 280px at 100% 0%,rgba(212,175,55,.22),transparent 70%),radial-gradient(420px 260px at 0% 100%,rgba(163,36,63,.22),transparent 70%),linear-gradient(150deg,#1a1d22,#0d0f12 60%,#060708) padding-box,linear-gradient(120deg,#f6e27a,#d4af37 25%,#a3243f 45%,#8a6a1c 60%,#c0c7cf 80%,#f1f3f5) border-box;border:2px solid transparent;box-shadow:0 28px 56px -26px rgba(0,0,0,.85)}
-.feat::before{content:"PICK UP";position:absolute;left:18px;top:-14px;padding:3px 14px;border-radius:999px;font-family:var(--display);font-weight:900;font-size:.95rem;letter-spacing:.14em;color:#0b0c0e;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),linear-gradient(100deg,#f6e27a,#d4af37 55%,#a07a1c);box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
-.feat-img{align-self:stretch;display:flex;align-items:center;margin:-18px 0 -18px -18px;border-radius:20px 0 0 20px;overflow:hidden;background:radial-gradient(520px 300px at 85% 95%,rgba(163,36,63,.35),transparent 70%),linear-gradient(160deg,#1c2026,#0e1014 60%,#08090b)}
-.feat-img img{display:block;width:100%;height:auto}
-@media (max-width:860px){.feat-img{margin:-18px -18px 0;border-radius:20px 20px 0 0}}
-.badge{display:inline-block;font-family:var(--head);font-weight:900;font-size:.72rem;padding:2px 10px;border-radius:999px;color:#fff;background:linear-gradient(100deg,#7a1630,#a3243f 55%,#c8334f);box-shadow:0 4px 12px -4px rgba(163,36,63,.7)}
-.feat-h{position:relative;display:block;width:fit-content;max-width:100%;margin-top:8px;padding-bottom:8px;font-family:var(--head);font-weight:900;font-size:clamp(1.6rem,3.3vw,2.4rem);line-height:1.2;letter-spacing:.01em;color:#fff;text-shadow:0 0 18px rgba(212,175,55,.45),0 2px 0 rgba(0,0,0,.6)}
-.feat-h::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,#a3243f,#d4af37 40%,#f6e27a 60%,#d4af37 80%,transparent);background-size:200% 100%;animation:barflow 4s linear infinite}
-.feat-h small{display:block;font-size:.55em;letter-spacing:.18em;color:#f3dc9a;margin-bottom:2px}
-@keyframes barflow{to{background-position:-200% 0}}
-.feat-lead{font-size:.84rem;color:#c9d0d8;line-height:1.55;margin-top:6px}
-.merits{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.merits li{padding:7px 10px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(192,199,207,.35);border-left:3px solid #a3243f}
-.merits b{display:block;font-family:var(--head);font-weight:900;font-size:.8rem;letter-spacing:-.02em;white-space:nowrap;color:#f3dc9a}
-.merits span{display:block;font-size:.72rem;color:#d4d9de;line-height:1.4}
-.feat-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
-.btn.big{font-size:.9rem!important;padding:7px 22px!important;min-height:42px!important;color:#0b0c0e!important;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),linear-gradient(100deg,#f6e27a,#d4af37 55%,#a07a1c)!important;box-shadow:0 8px 20px -8px rgba(212,175,55,.6)!important}
-.note2{font-size:.72rem;color:#aeb6bf}
-@media (max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:420px){.merits{grid-template-columns:minmax(0,1fr)}}
-.can div{display:flow-root}
-.can .ic{float:left;width:44px;height:44px;margin:1px 10px 2px 0;filter:drop-shadow(0 3px 5px rgba(11,107,96,.18))}
-.step:has(b.sn){gap:0 6px;padding-left:6px}
-.step b.sn{display:flex;flex-direction:column;align-items:center;gap:3px;width:28px;background:none;-webkit-background-clip:initial;background-clip:initial;color:inherit}
-.step b.sn img{width:28px;height:28px;filter:drop-shadow(0 3px 5px rgba(11,107,96,.18))}
-.step b.sn i{order:-1;font-style:normal;font-family:var(--display);font-weight:900;font-size:.68rem;line-height:1;padding:2px 6px 1px;border-radius:999px;color:#fff;background:linear-gradient(110deg,#2cb5a3,#0b8a77 55%,#c9a24a);white-space:nowrap}
-.merits li{display:flow-root}
-.merits .mic{float:left;width:34px;height:34px;margin:1px 8px 0 0;filter:drop-shadow(0 2px 6px rgba(212,175,55,.35))}
-@media (max-width:420px){.merits .mic{float:none;display:inline-block;width:20px;height:20px;vertical-align:-4px;margin:0 6px 0 0}.merits li b{display:inline}}
-@media (min-width:861px) and (max-width:1120px){.merits{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.merits b{white-space:normal}}
-.stats{gap:10px!important}
-.stats button{position:relative;isolation:isolate;display:flex!important;flex-direction:column;justify-content:flex-end;min-height:104px;padding:12px 14px!important;border-radius:18px!important;overflow:hidden;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;transition:transform .25s cubic-bezier(.2,1.4,.4,1),box-shadow .25s}
-.stats button:nth-child(1){animation-delay:.05s;--c1:#0f9a88;--c2:#0a5d55}
-.stats button:nth-child(2){animation-delay:.15s;--c1:#1f8fb8;--c2:#0d4f6e}
-.stats button:nth-child(3){animation-delay:.25s;--c1:#b8862e;--c2:#6b4a12}
-.stats button:nth-child(4){animation-delay:.35s;--c1:#5a7a3a;--c2:#2f4520}
-.stats button{background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 48%) padding-box,linear-gradient(150deg,var(--c1),var(--c2)) padding-box,linear-gradient(135deg,#fff,#ffe39a 45%,rgba(255,255,255,.3)) border-box!important}
-.stats button::before{content:"";position:absolute;z-index:-1;right:-26px;top:-30px;width:110px;height:110px;border-radius:50%;border:2px solid rgba(255,255,255,.28);box-shadow:0 0 0 14px rgba(255,255,255,.07),0 0 0 30px rgba(255,255,255,.04);animation:spin2 14s linear infinite}
-.stats button:nth-child(2)::before{border-radius:22px}
-.stats button:nth-child(3)::before{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);border:0;background:rgba(255,255,255,.12);box-shadow:none}
-.stats button:nth-child(4)::before{border-radius:0;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);border:0;background:rgba(255,255,255,.12);box-shadow:none}
-.stats b{font-size:3rem!important;letter-spacing:-.02em}
-.stats b::after{content:"作品";font-family:var(--head);font-size:.8rem;margin-left:4px;-webkit-text-fill-color:#fff;color:#fff;opacity:.85}
-.stats span{font-size:.8rem!important;letter-spacing:.06em;display:flex;align-items:center;gap:6px}
-.stats span::after{content:"→";margin-left:auto;font-family:var(--display);opacity:.7;transition:transform .25s}
-.stats button:hover{transform:translateY(-6px) rotate(-1.2deg) scale(1.02)!important}
-.stats button:hover span::after{transform:translateX(4px);opacity:1}
-@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.92)}}
-@keyframes spin2{to{transform:rotate(360deg)}}
-@media (max-width:480px){.stats button{min-height:88px}.stats b{font-size:2.4rem!important}}
-@media (prefers-reduced-motion:reduce){.stats button,.stats button::before{animation:none}}
-.feat.navy{margin-top:6px;background:radial-gradient(520px 280px at 100% 0%,rgba(255,210,63,.24),transparent 70%),radial-gradient(420px 260px at 0% 100%,rgba(56,92,214,.28),transparent 70%),linear-gradient(150deg,#18245a,#0c1335 60%,#060a1c) padding-box,linear-gradient(120deg,#fff3b0,#ffd23f 30%,#3a4a8a 50%,#c0c7cf 75%,#fff3b0) border-box}
-.feat.navy::before{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),linear-gradient(100deg,#fff3b0,#ffd23f 55%,#f5b700);color:#0b1230}
-.feat.navy .feat-img{background:#0b1230}
-.feat.navy .badge{background:linear-gradient(100deg,#f5b700,#ffd23f 55%,#fff3b0);color:#0b1230}
-.feat.navy .feat-h small,.feat.navy .merits b{color:#ffd23f}
-.feat.navy .feat-h{text-shadow:0 0 18px rgba(255,210,63,.4),0 2px 0 rgba(0,0,0,.6)}
-.feat.navy .feat-h::after{background:linear-gradient(90deg,#3a4a8a,#ffd23f 40%,#fff3b0 60%,#ffd23f 80%,transparent);background-size:200% 100%}
-.feat.navy .merits li{border-left-color:#ffd23f}
-.feat.navy .btn.big{color:#0b1230!important;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),linear-gradient(100deg,#fff3b0,#ffd23f 55%,#f5b700)!important;box-shadow:0 8px 20px -8px rgba(255,190,0,.6)!important}
-.feat.rose{margin-top:6px;background:radial-gradient(520px 280px at 100% 0%,rgba(217,160,144,.26),transparent 70%),radial-gradient(420px 260px at 0% 100%,rgba(183,110,121,.22),transparent 70%),linear-gradient(150deg,#26191c,#160e11 60%,#0b0708) padding-box,linear-gradient(120deg,#f6d5c8,#d9a090 30%,#7d3f48 50%,#c9b1b4 75%,#fff1ea) border-box}
-.feat.rose::before{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),linear-gradient(100deg,#f6d5c8,#d9a090 55%,#9b5a62);color:#2a1215}
-.feat.rose .feat-img{background:#f3e6e1}
-.feat.rose .badge{background:linear-gradient(100deg,#9b5a62,#b76e79 55%,#d9a090)}
-.feat.rose .feat-h small,.feat.rose .merits b{color:#f6d5c8}
-.feat.rose .feat-h{text-shadow:0 0 18px rgba(217,160,144,.45),0 2px 0 rgba(0,0,0,.6)}
-.feat.rose .feat-h::after{background:linear-gradient(90deg,#7d3f48,#d9a090 40%,#f6d5c8 60%,#d9a090 80%,transparent);background-size:200% 100%}
-.feat.rose .merits li{border-left-color:#d9a090}
-.feat.rose .mic{filter:drop-shadow(0 2px 6px rgba(217,160,144,.35))}
-.feat.rose .btn.big{color:#2a1215!important;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),linear-gradient(100deg,#f6d5c8,#d9a090 55%,#b76e79)!important;box-shadow:0 8px 20px -8px rgba(217,160,144,.6)!important}
-footer{position:relative;z-index:1;padding-block:4px calc(22px + env(safe-area-inset-bottom,0px));text-align:center;font-size:.75rem;color:var(--on2)}
-@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.can{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{display:none}}
-@media (max-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stats button{display:block}}
-@media (max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.can{grid-template-columns:minmax(0,1fr)}.panel{padding:14px 12px}.stats b{font-size:1.6rem}.grid{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.geo .spin,.geo .bob,.jtitle span,.stats button::after,.eyebrow::before{animation:none}.work,.btn,.stats button{transition:none}}
-/* 実績カードをコンパクトに */
-.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,178px),1fr))!important;gap:7px!important}
-.work{padding:6px 6px 8px!important;gap:6px!important;border-radius:10px}
-.thumb{aspect-ratio:16/9;border-radius:7px}
-.thumb .ph b{font-size:.72rem}
-.body{gap:2px!important;padding:0 2px!important}
-.work .kind{font-size:.58rem;padding:0 6px}
-.name{font-size:.8rem!important;line-height:1.28}
-.work p{font-size:.68rem!important;line-height:1.4!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.links{padding-top:3px!important;display:flex;flex-wrap:wrap;gap:4px}
-.work .btn{min-height:27px!important;padding:2px 9px!important;font-size:.66rem!important;gap:3px}
-.work .only{min-height:22px;font-size:.62rem;padding:0 8px}
-@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}.name{font-size:.76rem!important}.work p{font-size:.64rem!important}}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f0ec);--sub:light-dark(#666,#a9a6a0);--line:light-dark(#e3e0da,#333);--iv:light-dark(#f6f1e7,#17150f);--em:#0f5c55;--tf:#81d8d0;--bu:#7a1f35;--nv:#14224f;--gd:#c9a24a;--pl:#4b2a5e;--gold:linear-gradient(100deg,#f0d896,#c9a24a 50%,#9c7a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.5 "Noto Sans JP","Yu Gothic",sans-serif;letter-spacing:.03em;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.serif{font-family:"Noto Serif JP",serif}.en{font-family:"Cormorant Garamond",serif;font-weight:500}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sec{padding:52px 0}.sec h2{text-align:center;line-height:1.1}.sec h2 .en{display:block;font-size:34px}.sec h2 .serif{display:block;font-size:11.5px;font-weight:500;color:var(--gd);margin-top:4px}
+.sec h2::after{content:"";display:block;width:1px;height:22px;background:linear-gradient(var(--gd),transparent);margin:10px auto 0}
+.iv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}.iv.fire{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.iv{opacity:1;transform:none}}
 </style>
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 
-<div class="geo" aria-hidden="true"><svg viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" fill="none">
-  <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#fff6d2"/><stop offset="1" stop-color="#e3b85a"/></linearGradient>
-  <pattern id="dia" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v14" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/></pattern></defs>
-  <circle cx="1250" cy="110" r="170" stroke="url(#gg)" stroke-opacity=".8" stroke-width="2.5"/>
-  <circle cx="1250" cy="110" r="112" fill="#ffffff" fill-opacity=".14"/>
-  <circle cx="1250" cy="110" r="230" stroke="#ffffff" stroke-opacity=".25" stroke-dasharray="2 9" stroke-width="2"/>
-  <g class="spin"><path d="M1060 380 l78 -135 l78 135 z" stroke="#ffe39a" stroke-opacity=".8" stroke-width="2.5"/></g>
-  <rect x="60" y="500" width="170" height="170" rx="10" transform="rotate(18 145 585)" fill="url(#dia)"/>
-  <rect x="60" y="500" width="170" height="170" rx="10" transform="rotate(18 145 585)" stroke="#ffffff" stroke-opacity=".5" stroke-width="2"/>
-  <path d="M-40 230 a180 180 0 0 1 360 0 z" fill="#81d8d0" fill-opacity=".25"/>
-  <path d="M-40 230 a120 120 0 0 1 240 0" stroke="#ffffff" stroke-opacity=".5" stroke-width="2"/>
-  <g class="bob"><circle cx="370" cy="130" r="14" fill="url(#gg)"/><circle cx="1340" cy="560" r="10" fill="#ffffff" fill-opacity=".9"/><circle cx="640" cy="890" r="12" fill="#ffe39a"/><rect x="930" y="600" width="18" height="18" transform="rotate(45 939 609)" fill="#ffffff" fill-opacity=".8"/></g>
-  <g stroke="#ffffff" stroke-opacity=".28" stroke-width="2"><path d="M1170 770 l230 -230"/><path d="M1200 800 l230 -230"/><path d="M1230 830 l230 -230"/><path d="M1260 860 l230 -230"/></g>
-  <path d="M520 40 l44 0 l0 44" stroke="#ffe39a" stroke-opacity=".85" stroke-width="2.5"/>
-  <path d="M880 960 q60 -80 120 0 t120 0 t120 0" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.5"/>
-  <g class="spin"><path d="M300 860 l20 -35 l40 0 l20 35 l-20 35 l-40 0 z" stroke="#ffe39a" stroke-opacity=".8" stroke-width="2"/></g>
-  <g stroke="#ffffff" stroke-opacity=".55" stroke-width="2.5"><path d="M760 120 l16 0 M768 112 l0 16"/><path d="M180 380 l14 0 M187 373 l0 14"/><path d="M1380 360 l14 0 M1387 353 l0 14"/></g>
-  <circle cx="820" cy="430" r="240" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.5" stroke-dasharray="4 10"/>
-  <path d="M1000 690 l120 0 l-60 -104 z" fill="#0b5e56" fill-opacity=".18"/>
-  <circle cx="460" cy="620" r="70" fill="#ffe39a" fill-opacity=".12" stroke="#ffe39a" stroke-opacity=".4" stroke-width="1.5"/>
-</svg></div>
-<header><div class="wrap hin">
-  <a class="logo" href="#top"><img src="logo.png" alt=""><span>HIKARI<b>PARTNERS</b></span></a>
-  <nav class="tabs" aria-label="メインメニュー"><a href="#can">作れるもの</a><a href="#works">制作実績</a><a href="#how">作り方</a></nav>
-</div></header>
+<style>
+#loading{position:fixed;inset:0;z-index:99;background:#0b0b0b;display:grid;place-items:center;animation:out .4s cubic-bezier(.19,1,.22,1) 2.2s forwards;pointer-events:none}
+#loading div{text-align:center;opacity:0;animation:fadein 1s ease .2s forwards;color:#f2f0ec}
+#loading img{height:56px;margin:0 auto 12px}#loading p{font-size:20px;letter-spacing:.3em}
+#loading i{display:block;width:0;height:1px;margin:10px auto 0;background:var(--gold);animation:bar 1.6s ease .4s forwards}
+@keyframes bar{to{width:180px}}@keyframes fadein{to{opacity:1}}@keyframes out{to{opacity:0;visibility:hidden}}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px 22px;color:#fff;transition:background .4s,color .4s}
+header.on{color:var(--ink);background:light-dark(rgba(255,255,255,.9),rgba(17,17,17,.85));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+header .logo{display:flex;align-items:center;gap:9px;font-size:19px;letter-spacing:.25em}
+header .logo img{height:28px}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:12px}
+header .cta{background:var(--gold);color:#111;padding:8px 18px;font-size:12px;display:flex;gap:12px;align-items:center}
+header .cta::after{content:"";width:24px;height:1px;background:#111}
+@media(max-width:860px){header nav{display:none}header .cta{margin-left:auto;padding:7px 12px}}
+</style>
+<div id="loading"><div><img src="logo.png" alt=""><p class="en">HIKARI PARTNERS</p><i></i></div></div>
+<header id="hd"><a class="logo en" href="#top"><img src="logo.png" alt="">HIKARI</a>
+<nav class="serif"><a href="#concept">Concept</a><a href="#make">What I make</a><a href="#pickup">Pick up</a><a href="#works">Works</a><a href="#flow">Flow</a></nav>
+<a class="cta serif" href="#contact">相談する</a></header>
 
-<main class="wrap" id="top">
-  <div class="hero">
-    <div>
-      <p class="eyebrow">HIKARI PARTNERS　制作実績</p>
-      <h1 class="jtitle">ゲームも、<br>お店のサイトも、<br><span>仕事のアプリも。</span></h1>
-      <p class="bio">岐阜で保険代理店を営みながら、Webサイト・管理システム・アプリ・ゲームを作っています。プログラミング未経験から始めて、ドッジボールの現場や地域のお店で実際に必要なものを形にしてきました。今は1日1サイト作成を目標に日々制作に勤しんでいます！</p>
-    </div>
-    <div class="stbox"><p class="grand"><span>これまでの制作実績</span><strong>合計<b id="grand">0</b>作品</strong></p><div class="stats" id="stats"></div></div>
-  </div>
+<style>
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;color:#f2f0ec;background:radial-gradient(55% 70% at 82% 18%,rgba(201,162,74,.3),transparent 62%),radial-gradient(50% 60% at 8% 92%,rgba(15,92,85,.65),transparent 62%),radial-gradient(40% 50% at 50% 110%,rgba(122,31,53,.5),transparent 70%),#0b0b0b}
+.wall{position:absolute;top:-20%;bottom:-20%;right:-6%;width:66%;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;transform:rotate(-9deg);opacity:.95}
+.wall .col{display:flex;flex-direction:column;gap:16px;animation:up 46s linear infinite}
+.wall .col:nth-child(2){animation-name:down;animation-duration:54s}
+.wall .col:nth-child(3){animation-duration:40s}
+.wall img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;box-shadow:0 18px 30px -12px rgba(0,0,0,.8);outline:1px solid rgba(201,162,74,.35)}
+@keyframes up{to{transform:translateY(-50%)}}@keyframes down{from{transform:translateY(-50%)}to{transform:none}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0b 22%,rgba(11,11,11,.75) 42%,rgba(11,11,11,0) 70%);pointer-events:none}
+.copy{position:absolute;z-index:2;left:max(24px,calc(50% - 540px));top:50%;transform:translateY(-50%);max-width:480px}
+.copy .kick{font-size:12px;letter-spacing:.3em;color:var(--gd)}
+.copy h1{font-family:"Noto Serif JP",serif;font-weight:500;font-size:clamp(30px,4.6vw,54px);line-height:1.28;margin-top:12px;letter-spacing:.06em}
+.copy h1 b{font-weight:700;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.copy h1 span{display:block;opacity:0;transform:translateY(24px);animation:rise 1s ease forwards}
+.copy h1 span:nth-child(1){animation-delay:2.4s}.copy h1 span:nth-child(2){animation-delay:2.7s}
+.copy .lead{font-family:"Noto Serif JP",serif;font-size:clamp(17px,1.9vw,22px);margin-top:10px;opacity:0;animation:rise 1s ease 3.1s forwards}
+.copy p.s{font-size:12.5px;color:#c9c6bf;margin-top:12px;line-height:1.7;opacity:0;animation:rise 1s ease 3.4s forwards}
+.copy .btn{display:inline-flex;gap:12px;align-items:center;margin-top:20px;background:var(--gold);color:#111;padding:11px 22px;font-size:13px;opacity:0;animation:rise 1s ease 3.6s forwards}
+.copy .btn::after{content:"";width:28px;height:1px;background:#111}
+@keyframes rise{to{opacity:1;transform:none}}
+.scroll-hint{position:absolute;z-index:2;left:50%;bottom:18px;width:1px;height:46px;background:rgba(255,255,255,.25);overflow:hidden}
+.scroll-hint::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--gd);animation:drop 2s ease infinite}
+@keyframes drop{to{top:100%}}
+@media(max-width:860px){.wall{width:150%;right:-25%;opacity:.55}.hero::after{background:linear-gradient(180deg,rgba(11,11,11,.3),rgba(11,11,11,.85) 60%)}.copy{top:auto;bottom:70px;transform:none;left:20px;right:20px}}
+</style>
+<section class="hero" id="top">
+<div class="wall" id="wall" aria-hidden="true"><div class="col"></div><div class="col"></div><div class="col"></div></div>
+<div class="copy">
+<p class="kick en">HIKARI PARTNERS — WORKS</p>
+<h1><span>つくりたいものを</span><span><b>カタチ</b>に。</span></h1>
+<p class="lead">お任せください。</p>
+<p class="s">Webサイト・管理システム・アプリ・ゲームを。現場で本当に必要なものを形にしています。</p>
+<a class="btn serif" href="#works">作品を見る</a>
+</div>
+<span class="scroll-hint"></span>
+</section>
 
-  <section class="feat" id="pickup">
-    <div class="feat-img"><img src="team-app-pick.png" alt="チーム連絡アプリのホーム・スケジュール・連絡・メンバー画面" width="1200" height="780"></div>
-    <div class="feat-txt">
-      <span class="badge">いちばんのおすすめ</span>
-      <h2 class="feat-h"><small>ドッジボール</small>チーム連絡アプリ</h2>
-      <p class="feat-lead">練習・大会の予定、出欠、連絡、メンバー管理を1つのアプリにまとめました。LINEグループで流れてしまう情報を整理し、指導者・保護者・運営の手間を減らします。チームカラーとロゴに合わせて、チームごとに仕立てます。</p>
-      <ul class="merits">
-        <li><img class="mic" src="icons/mt-tap.png" alt="" width="34" height="34"><b>出欠がワンタップ</b><span>参加・遅れて参加・不参加を押すだけ。集計は自動です。</span></li>
-        <li><img class="mic" src="icons/mt-cal.png" alt="" width="34" height="34"><b>予定が迷子にならない</b><span>練習・大会・誕生日をカレンダーで色分けして表示します。</span></li>
-        <li><img class="mic" src="icons/mt-chat.png" alt="" width="34" height="34"><b>連絡を相手で使い分け</b><span>全体・部門・保護者・運営のグループで送れます。</span></li>
-        <li><img class="mic" src="icons/mt-home.png" alt="" width="34" height="34"><b>アプリストア不要</b><span>スマホのホーム画面に追加するだけで使えます。</span></li>
-      </ul>
-      <div class="feat-cta"><a class="btn big" href="team-app.html">特設ページを見る →</a><span class="note2">4チーム分を制作（お試し版を含む）</span></div>
-    </div>
-  </section>
+<style>
+.stat{border-bottom:1px solid var(--line)}
+.stat .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 22px;padding-block:12px;font-size:12px;color:var(--sub)}
+.stat b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;color:var(--ink);margin:0 3px;line-height:1}
+.stat .tot{color:var(--ink);padding-right:22px;border-right:1px solid var(--line)}
+@media(max-width:600px){.stat .tot{width:100%;text-align:center;border:0;padding:0}.stat .wrap{gap:2px 14px}}
+</style>
+<section class="stat" aria-label="制作実績の数"><div class="wrap" id="stat"></div></section>
 
-  <section class="panel" id="can">
-    <h2><em>WHAT I MAKE</em>作れるもの</h2>
-    <div class="can">
-      <div><img class="ic" src="icons/ic-site.png" alt="" width="44" height="44"><b>お店・団体のホームページ</b><span>接骨院、美容院、サロン、競技団体。検索やGoogleマップで見つかりやすく作ります。</span></div>
-      <div><img class="ic" src="icons/ic-booking.png" alt="" width="44" height="44"><b>予約と空き状況の管理</b><span>空き枠がひと目で分かる予約画面と、PCとスマホで使える管理画面を作ります。</span></div>
-      <div><img class="ic" src="icons/ic-team.png" alt="" width="44" height="44"><b>チーム・社内の連絡アプリ</b><span>予定、出欠、連絡をまとめ、チームカラーやロゴに合わせて仕立てます。</span></div>
-      <div><img class="ic" src="icons/ic-event.png" alt="" width="44" height="44"><b>大会の速報と運営ツール</b><span>速報、グッズ販売、タイマー、ルール確認、試合分析を作ります。</span></div>
-      <div><img class="ic" src="icons/ic-game.png" alt="" width="44" height="44"><b>スマホで遊べるゲーム</b><span>育成RPG、サクセス、すごろく。課金や配布コードの仕組みまで考えます。</span></div>
-      <div><img class="ic" src="icons/ic-quiz.png" alt="" width="44" height="44"><b>Web診断と集計</b><span>質問に答えると結果が出る診断と、回答を集計する管理画面を作ります。</span></div>
-    </div>
-  </section>
+<style>
+.concept .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:24px}
+.concept h3{font-family:"Noto Serif JP",serif;font-size:clamp(18px,2.1vw,24px);font-weight:500;line-height:1.45;background:linear-gradient(100deg,var(--em),var(--nv) 60%,var(--bu));-webkit-background-clip:text;background-clip:text;color:transparent}
+.concept .txt p{color:var(--sub);margin-top:10px;font-size:13px;line-height:1.7}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mosaic img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+@media(max-width:860px){.concept .wrap{grid-template-columns:1fr;gap:20px}}
+</style>
+<section class="sec concept" id="concept">
+<h2 class="iv"><span class="en">Concept</span><span class="serif">ごあいさつ</span></h2>
+<div class="wrap">
+<div class="txt iv"><h3>現場で必要なものを、<br>すぐに、確かな形に。</h3>
+<p>岐阜で保険代理店を営みながら、Webサイト・管理システム・アプリ・ゲームを作っています。プログラミング未経験から始めて、ドッジボールの現場や地域のお店で実際に必要なものを形にしてきました。今は1日1サイト作成を目標に日々制作に勤しんでいます。</p></div>
+<div class="mosaic iv" id="mosaic"></div>
+</div></section>
 
-  <section class="panel" id="works">
-    <h2><em>WORKS</em>これまでに作ったもの<span class="wtotal">合計<b id="grand2">0</b>作品</span></h2>
-    <p class="note">お客様のお名前は伏せています。ボタンのある作品は、公開中のページを開けます。「紹介のみ」の作品は、お客様向けや準備中のため説明だけ載せています。</p>
-    <div class="bar" id="bar" role="group" aria-label="種類で絞り込む"></div>
-    <div class="grid" id="grid"></div>
-  </section>
+<style>
+.make{background:linear-gradient(160deg,#126b62,#0b3b37 70%,#0a2e2b)}
+.make h2 .en{color:#fff}
+.mk{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mk li{display:flex;gap:12px;align-items:center;background:#fff;color:#111;padding:14px 16px;border-left:3px solid var(--c);opacity:0;transform:translateY(20px);transition:all .7s ease}
+.mk.fire li{opacity:1;transform:none}
+.mk li:nth-child(2){transition-delay:.08s}.mk li:nth-child(3){transition-delay:.16s}.mk li:nth-child(4){transition-delay:.24s}.mk li:nth-child(5){transition-delay:.32s}.mk li:nth-child(6){transition-delay:.4s}
+.mk li:nth-child(1){--c:#0f5c55}.mk li:nth-child(2){--c:#7a1f35}.mk li:nth-child(3){--c:#2a8f86}.mk li:nth-child(4){--c:#14224f}.mk li:nth-child(5){--c:#4b2a5e}.mk li:nth-child(6){--c:#b08a33}
+.mk img{width:42px;height:42px;flex:none}
+.mk b{display:block;font-family:"Noto Serif JP",serif;font-weight:500;font-size:14px;line-height:1.35}
+.mk span{display:block;font-size:11.5px;color:#666;line-height:1.5;margin-top:2px}
+@media(max-width:860px){.mk{grid-template-columns:1fr 1fr;gap:6px}.mk li{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}.mk img{width:34px;height:34px}.mk b{font-size:13px}.mk span{font-size:11px}}
+</style>
+<section class="sec make" id="make">
+<h2 class="iv"><span class="en">What I make</span><span class="serif">作れるもの</span></h2>
+<div class="wrap"><ul class="mk iv" id="mk"></ul></div>
+</section>
 
-  <section class="feat rose" id="pickup2">
-    <div class="feat-img"><img src="bk/booking-pick.jpg" alt="予約日時の選択・メニュー・顧客リストの画面" width="990" height="778"></div>
-    <div class="feat-txt">
-      <span class="badge">こちらもおすすめ</span>
-      <h2 class="feat-h"><small>サロン向け</small>予約管理システム</h2>
-      <p class="feat-lead">ネット予約から予約・来店管理、顧客リスト、売上の確認まで、ひとつの仕組みにまとめました。施術中の電話やDMの見落としをなくし、お店の雰囲気に合わせたデザインで仕立てます。</p>
-      <ul class="merits">
-        <li><img class="mic" src="bk/ic/t-24h.png" alt="" width="34" height="34"><b>24時間予約</b><span>受付を自動化します。</span></li>
-        <li><img class="mic" src="bk/ic/t-cust.png" alt="" width="34" height="34"><b>顧客管理</b><span>リピーターを育てます。</span></li>
-        <li><img class="mic" src="bk/ic/t-sales.png" alt="" width="34" height="34"><b>売上・分析</b><span>数字でお店を強くします。</span></li>
-        <li><img class="mic" src="bk/ic/t-multi.png" alt="" width="34" height="34"><b>マルチデバイス</b><span>PC・スマホで管理できます。</span></li>
-      </ul>
-      <div class="feat-cta"><a class="btn big" href="booking-app.html">特設ページを見る →</a><a class="note2" href="https://yoyakukanri-mihon-page.vercel.app" target="_blank" rel="noopener" style="text-decoration:underline">見本ページを触る</a></div>
-    </div>
-  </section>
+<style>
+.pick{background:var(--iv)}
+.pick .rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px calc(50% - 330px) 8px;scrollbar-width:none}
+.pick .rail::-webkit-scrollbar{display:none}
+.pick .card{flex:0 0 660px;scroll-snap-align:center;transition:opacity .5s}
+.pick .card:not(.cur){opacity:.4}
+.pick .card .ph{aspect-ratio:16/10;display:grid;place-items:center;padding:12px}
+.pick .card img{max-height:100%;object-fit:contain}
+.pick .card h3{font-family:"Noto Serif JP",serif;font-size:15px;font-weight:500;margin-top:10px;padding-left:10px;border-left:3px solid var(--k)}
+.pick .card p{font-size:12px;color:var(--sub);margin-top:2px}
+.pick .card a{display:inline-block;margin-top:6px;font-size:12px;border-bottom:1px solid var(--k);padding-bottom:2px}
+.pick .card:nth-child(1){--k:#c9a24a}.pick .card:nth-child(1) .ph{background:radial-gradient(70% 80% at 80% 10%,rgba(201,162,74,.35),transparent 60%),#0b0b0b}
+.pick .card:nth-child(2){--k:#b76e79}.pick .card:nth-child(2) .ph{background:linear-gradient(140deg,#f6e3dc,#d9a3a0 60%,#8c4a5a)}
+.pick .card:nth-child(3){--k:#e0b000}.pick .card:nth-child(3) .ph{background:radial-gradient(60% 70% at 85% 10%,rgba(255,210,63,.35),transparent 60%),linear-gradient(160deg,#1c2a63,#0b1230)}
+.arrows{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.arrows button{width:44px;height:44px;border:1px solid var(--gd);background:none;color:var(--gd);font-size:16px;cursor:pointer}
+.arrows button:hover{background:var(--gd);color:#111}
+@media(max-width:860px){.pick .rail{padding:20px 8% 8px;gap:12px}.pick .card{flex-basis:84%}}
+</style>
+<section class="sec pick" id="pickup">
+<h2 class="iv"><span class="en">Pick up</span><span class="serif">おすすめの制作</span></h2>
+<div class="rail" id="rail"></div>
+<div class="arrows"><button id="prev" aria-label="前へ">←</button><button id="next" aria-label="次へ">→</button></div>
+</section>
 
-  <section class="feat navy" id="pickup3">
-    <div class="feat-img"><img src="sk/sokuhou-pick.jpg" alt="大会速報サイトの画面" width="990" height="778" loading="lazy"></div>
-    <div class="feat-txt">
-      <span class="badge">大会運営の方へ</span>
-      <h2 class="feat-h"><small>ドッジボール大会</small>速報サイト</h2>
-      <p class="feat-lead">本部で結果を入れた瞬間、保護者・選手・応援のスマホに試合結果と順位が届きます。アプリのインストールは不要、QRコードを読むだけ。大会ごとにポスターの世界観で仕立てます。</p>
-      <ul class="merits">
-        <li><img class="mic" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13%202%204%2014h7l-1%208%209-12h-7z%22/%3E%3C/svg%3E" alt="" width="34" height="34"><b>結果がすぐ届く</b><span>入力から数秒で反映。</span></li>
-        <li><img class="mic" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M3%209h18M3%2014h18M9%204v16%22/%3E%3C/svg%3E" alt="" width="34" height="34"><b>順位も自動</b><span>リーグもトーナメントも。</span></li>
-        <li><img class="mic" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204h6v6H4zM14%204h6v6h-6zM4%2014h6v6H4zM14%2014h2v2h-2zM18%2018h2v2h-2z%22/%3E%3C/svg%3E" alt="" width="34" height="34"><b>QRで共有</b><span>会場とLINEですぐ広がる。</span></li>
-        <li><img class="mic" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffd23f%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%202.6%205.6%206%20.7-4.5%204.1%201.2%206L12%2016.4%206.7%2019.4l1.2-6L3.4%209.3l6-.7z%22/%3E%3C/svg%3E" alt="" width="34" height="34"><b>大会オリジナル</b><span>表紙も演出も専用に。</span></li>
-      </ul>
-      <div class="feat-cta"><a class="btn big" href="sokuhou.html">特設ページを見る →</a><a class="note2" href="https://dodge-taikaisokuhou-kakei2026.vercel.app" target="_blank" rel="noopener" style="text-decoration:underline">実際の速報を見る</a></div>
-    </div>
-  </section>
+<style>
+.works .tab{display:flex;justify-content:center;flex-wrap:wrap;margin:20px 0 0;padding:0;list-style:none}
+.works .tab button{background:none;border:1px solid var(--line);color:var(--sub);padding:9px 16px;font:inherit;font-size:12px;cursor:pointer;margin:-1px 0 0 -1px;min-height:40px}
+.works .tab button.sel{color:#fff;border-color:transparent;background:#111}
+.works .tab button.sel[data-k=site]{background:var(--em)}.works .tab button.sel[data-k=app]{background:var(--bu)}.works .tab button.sel[data-k=event]{background:var(--nv)}.works .tab button.sel[data-k=game]{background:var(--pl)}
+.list{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 16px;animation:fadein .6s}
+.w{display:block;--k:#111;--k2:#000}
+.w[data-c=site]{--k:#0f5c55;--k2:#0a3532}.w[data-c=app]{--k:#7a1f35;--k2:#3d0f1b}.w[data-c=event]{--k:#14224f;--k2:#0a1230}.w[data-c=game]{--k:#4b2a5e;--k2:#241330}
+.th{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,var(--k),var(--k2));display:grid;place-items:center}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s ease}
+a.w:hover .th img{transform:scale(1.06)}
+.th span{color:#f2f0ec;font-family:"Noto Serif JP",serif;font-size:13px;padding:0 14px;text-align:center;line-height:1.45}
+.th span::after{content:"";display:block;width:22px;height:1px;background:var(--gd);margin:9px auto 0}
+.meta{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-top:8px;border-bottom:1px solid var(--k);padding-bottom:6px}
+.meta b{font-family:"Noto Serif JP",serif;font-weight:500;font-size:13px;line-height:1.4}
+.meta small{display:table;font-size:10px;color:#fff;background:var(--k);padding:0 7px;margin-top:3px}
+.go{flex:none;font-size:11px;display:flex;gap:6px;align-items:center;margin-top:2px}
+.go::after{content:"";width:20px;height:1px;background:var(--k);transition:width .3s}
+a.w:hover .go::after{width:32px}
+.only{flex:none;color:var(--sub);font-size:10.5px;margin-top:2px}
+.d{font-size:11.5px;color:var(--sub);line-height:1.55;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:600px){.meta{flex-direction:column;gap:3px}.go,.only{margin-top:0}.list{grid-template-columns:1fr 1fr;gap:18px 10px}.meta b{font-size:12px}.d{display:none}.th span{font-size:11.5px;padding:0 8px}}
+</style>
+<section class="sec works" id="works">
+<h2 class="iv"><span class="en">Works</span><span class="serif">これまでに作ったもの</span></h2>
+<div class="wrap"><ul class="tab" id="tab"></ul><div class="list" id="list"></div></div>
+</section>
 
-  <section class="panel" id="how">
-    <h2><em>HOW IT WORKS</em>作り方</h2>
-    <div class="steps">
-      <div class="step"><b class="sn"><img src="icons/st-hear.png" alt="" width="28" height="28"><i>01</i></b><h3>話を聞く</h3><p>困っていることと、誰が使うかを伺います。</p></div>
-      <div class="step"><b class="sn"><img src="icons/st-try.png" alt="" width="28" height="28"><i>02</i></b><h3>試作を触る</h3><p>まず動く試作で、完成の姿を確かめられます。</p></div>
-      <div class="step"><b class="sn"><img src="icons/st-fix.png" alt="" width="28" height="28"><i>03</i></b><h3>使いながら直す</h3><p>現場の声を聞いて、すぐに手直しします。</p></div>
-      <div class="step"><b class="sn"><img src="icons/st-grow.png" alt="" width="28" height="28"><i>04</i></b><h3>公開して育てる</h3><p>なるべく無料の範囲で公開し、更新も続けます。</p></div>
-    </div>
-  </section>
-</main>
-<footer>ひかりパートナーズ　／　岐阜県</footer>
+<style>
+.flow{background:linear-gradient(160deg,#1c2a63,#0f1838 60%,#2a0f2a);color:#eef0f6}
+.flow h2 .en{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px}
+.steps div{display:flex;gap:12px;align-items:center;padding:14px;background:rgba(255,255,255,.06);border-top:2px solid var(--gd);opacity:0;transform:translateY(20px);transition:all .7s ease}
+.steps.fire div{opacity:1;transform:none}.steps div:nth-child(2){transition-delay:.1s}.steps div:nth-child(3){transition-delay:.2s}.steps div:nth-child(4){transition-delay:.3s}
+.steps img{flex:none;width:44px;height:44px;background:#fff;border-radius:50%;padding:6px}
+.steps .en{display:block;font-size:12px;color:var(--gd);line-height:1}
+.steps b{display:block;font-family:"Noto Serif JP",serif;font-weight:500;font-size:14px;margin-top:3px}
+.steps p{font-size:11.5px;color:#b9bfd3;line-height:1.5;margin-top:2px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr;gap:6px}.steps div{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}.steps img{width:36px;height:36px;padding:5px}.steps b{font-size:13px}.steps p{font-size:11px}}
+</style>
+<section class="sec flow" id="flow">
+<h2 class="iv"><span class="en">Flow</span><span class="serif">作り方</span></h2>
+<div class="wrap"><div class="steps iv">
+<div><img src="icons/st-hear.png" alt=""><span><span class="en">Step 1</span><b>話を聞く</b><p>困っていることと、誰が使うかを伺います。</p></span></div>
+<div><img src="icons/st-try.png" alt=""><span><span class="en">Step 2</span><b>試作を触る</b><p>まず動く試作で、完成の姿を確かめます。</p></span></div>
+<div><img src="icons/st-fix.png" alt=""><span><span class="en">Step 3</span><b>使いながら直す</b><p>現場の声を聞いて、すぐに手直しします。</p></span></div>
+<div><img src="icons/st-grow.png" alt=""><span><span class="en">Step 4</span><b>公開して育てる</b><p>なるべく無料の範囲で公開し、更新も続けます。</p></span></div>
+</div></div></section>
 
+<style>
+.gal{overflow:hidden;padding:44px 0 40px;background:var(--iv)}
+.gal h2{margin-bottom:22px}
+.gal .track{display:flex;gap:14px;width:max-content;animation:flow 60s linear infinite}
+.gal:hover .track{animation-play-state:paused}
+.gal .track img{height:220px;width:auto;box-shadow:0 14px 24px -16px rgba(0,0,0,.5)}
+.gal p{text-align:center;font-size:11px;color:var(--sub);margin-top:12px}
+@keyframes flow{to{transform:translateX(-50%)}}
+@media(max-width:860px){.gal .track img{height:170px}}
+</style>
+<section class="sec gal" aria-label="実際に作った画面の一部">
+<h2 class="iv"><span class="en">Screens</span><span class="serif">実際に作った画面の一部</span></h2>
+<div class="track" id="track"></div><p>見本データを含みます</p></section>
+
+<style>
+.contact{text-align:center;color:#f2f0ec;background:radial-gradient(50% 80% at 0% 100%,rgba(15,92,85,.55),transparent 60%),radial-gradient(50% 80% at 100% 0%,rgba(122,31,53,.6),transparent 60%),#111}
+.contact h2 .en{color:#fff}
+.contact p{color:#a9a6a0;margin:18px 0 16px;font-size:13px}
+.contact a{display:inline-flex;gap:14px;align-items:center;background:var(--gold);color:#111;padding:13px 30px;font-size:13px;font-family:"Noto Serif JP",serif}
+footer{background:#111;color:#77746e;text-align:center;font-size:11px;padding:0 0 24px;letter-spacing:.2em}
+.note{font-size:11px;color:var(--sub);text-align:center;padding:8px}
+</style>
+<section class="sec contact" id="contact">
+<h2 class="iv"><span class="en">Contact</span><span class="serif">ご相談</span></h2>
+<p>まずは困りごとをお聞かせください。試作からお見せします。</p>
+<a href="#works">作品をもう一度見る →</a>
+</section>
+<footer class="en">HIKARI PARTNERS ／ GIFU</footer>
+
+<script>const W=[{"c":"site","k":"競技団体の公式サイト","n":"岐阜県ドッジボール協会 HPリニューアル","d":"登録チームの紹介と年間の大会予定をまとめた、県協会の公式サイトを作り直しました。","u":"https://gifu-dodgeball-hp.vercel.app","img":"th/00.jpg"},{"c":"site","k":"全国ポータル","n":"DODGE PORTAL","d":"全国の大会予定、協会リンク、コラム、掲示板を集めるポータルサイト。夜のアリーナがテーマです。","u":"https://dodge-portal.vercel.app","img":"th/01.jpg"},{"c":"site","k":"選手の特設サイト","n":"中村光一 No.11 特設サイト","d":"ドッジボール日本代表選手の紹介とスポンサー紹介のページ。実績、写真、活動記録を掲載しています。","u":"https://koichi-nakamura-11-japan2026.vercel.app/","img":"th/02.jpg"},{"c":"site","k":"保険代理店のHP","n":"ひかりパートナーズ","d":"保険代理店ひかりパートナーズのホームページ。取り扱う保険と相談の流れを紹介しています。","u":"","img":""},{"c":"site","k":"美容院のWebページ","n":"岐阜の美容院","d":"Instagramの雰囲気に合わせて作った美容院のページ。検索やGoogleマップでの見つかりやすさも考えています。","u":"","img":""},{"c":"site","k":"接骨院のHP","n":"笠松町の接骨院","d":"施術内容、料金、アクセスを1ページにまとめた接骨院のホームページ。","u":"","img":""},{"c":"site","k":"新規開業のHP","n":"大垣市の接骨院","d":"新しく開業する接骨院のホームページ。予約ページを埋め込む前提で作っています。","u":"","img":""},{"c":"site","k":"サロンの見本サイト","n":"リラクゼーションサロン","d":"個人サロンへの提案用に作った、紹介ページと予約の見本。","u":"","img":""},{"c":"site","k":"教室の体験案内","n":"学習教室の体験ページ","d":"子ども向け教室の体験申し込みページと、曜日ごとの空き状況を見られる画面。","u":"","img":""},{"c":"site","k":"飲食店の紹介ページ","n":"岐阜駅前の居酒屋","d":"集客支援の一環で作った、居酒屋の紹介ページ。","u":"","img":""},{"c":"site","k":"商品紹介ページ","n":"スポーツ向けマッサージオイル","d":"スポーツで疲れた身体に向けた2種類のオイルを、高級ホテルのような雰囲気で紹介するページ。","u":"","img":""},{"c":"site","k":"競技の入口ページ","n":"はじめてのドッジボール","d":"はじめての人に競技の魅力を伝え、近くのチームと大会へ案内するページ。","u":"","img":""},{"c":"app","k":"予約管理システム","n":"サロン向け予約管理システム","d":"24時間ネット予約から、予約・来店管理、顧客リスト、売上の確認までひとつにまとめた予約システム。","u":"https://yoyakukanri-mihon-page.vercel.app","img":"th/12.jpg"},{"c":"app","k":"予約管理システム","n":"接骨院の予約管理システム","d":"空き枠がひと目で分かる予約画面と、院長がPCとスマホで予約を管理できる画面。","u":"","img":""},{"c":"app","k":"チーム連絡アプリ","n":"ドッジボールチーム連絡アプリ","d":"予定、出欠、連絡、送迎をまとめるアプリ。チームカラーとロゴに合わせて、複数のチームに仕立てています。","u":"","img":"team-app.png"},{"c":"app","k":"勤怠管理システム","n":"運送会社の勤怠管理システム","d":"ドライバーの拘束時間・運転時間・休憩を記録し、月ごとの勤怠をまとめる運送業向けのシステム。","u":"","img":""},{"c":"app","k":"仮の運営パターン","n":"解体業 社内連絡アプリ","d":"現場で使う連絡とスケジュール管理のアプリ。サンプルデータで動く運営パターンの例です。","u":"","img":""},{"c":"app","k":"仮の運営パターン","n":"サウナ施設の管理システム","d":"シフト、給与、経費、在庫を管理するシステム。名前と数字はすべて架空の運営パターンの例です。","u":"","img":""},{"c":"event","k":"公式グッズ販売","n":"HIMARAYA CUP 2026 グッズ販売","d":"チーム単位の注文、確認メール、入金管理、帳票のPDF出力までできる大会グッズの販売サイト。","u":"https://himarayacup2026.vercel.app/","img":"th/18.jpg"},{"c":"event","k":"大会速報","n":"第13回 全日本女子総合選手権 速報","d":"全国大会の試合結果と順位を、その場でスマホから見られる速報ページ。","u":"https://13th-zenjo-shiga.vercel.app/","img":"th/19.jpg"},{"c":"event","k":"大会速報","n":"世界ドッジボール選手権 BANGKOK 2026 速報","d":"世界大会の対戦表・リーグ・トーナメントを、国旗つきで見られる速報ページ。","u":"https://dodge-taikaisokuhou-wdc2026-bangkok.vercel.app/","img":"th/20.jpg"},{"c":"app","k":"遠征ガイド","n":"世界選手権 遠征ガイドアプリ","d":"日本代表男子チームで、世界選手権のバンコク遠征中に使っていた日程・会場・連絡のガイドアプリ。","u":"","img":"wdc-guide.png"},{"c":"event","k":"大会速報","n":"第12回 全日本女子総合選手権 速報","d":"全国大会の試合結果を、その場でスマホから見られる速報ページ。","u":"https://kobudodge51.github.io/zennihon-joshi12/","img":"th/22.jpg"},{"c":"event","k":"大会速報","n":"頂上決戦2026 速報","d":"大会当日の試合結果を、その場でスマホから見られる速報ページ。","u":"https://kobudodge51.github.io/choujou2026/","img":"th/23.jpg"},{"c":"event","k":"大会速報","n":"第19回 霞渓杯 速報","d":"県内大会の試合結果を、当日その場でスマホから見られる速報ページ。","u":"https://dodge-taikaisokuhou-kakei2026.vercel.app","img":"th/24.jpg"},{"c":"event","k":"大会速報","n":"関ケ原合戦2026 速報","d":"対抗戦形式の大会結果とポイントを、当日その場でスマホから見られる速報ページ。","u":"https://dodge-taikaisokuhou-sekigahara2026.vercel.app/","img":"th/25.jpg"},{"c":"event","k":"大会速報","n":"ドッジボール大会速報 試作","d":"速報サイトの仕組みを試すために作り、仲間内の大会で実際に使った試作版。","u":"","img":""},{"c":"event","k":"大会速報","n":"ぴょこたんカップ2026 速報","d":"県内大会の試合結果を、その場でスマホから見られる速報ページ。","u":"https://kobudodge51.github.io/pyoko2026/","img":"th/27.jpg"},{"c":"event","k":"大会速報","n":"Re:RISE CUP 2026 速報","d":"U-15部門の大会結果を、当日その場でスマホから見られる速報ページ。実際の大会で運用しました。","u":"https://kobudodge51.github.io/rerise2026/","img":"th/28.jpg"},{"c":"event","k":"大会速報","n":"第8回 JK杯 速報（バレーボール）","d":"対戦表、リーグ表、トーナメント表と結果を、参加者がスマホで見られるページ。","u":"https://kobudodge51.github.io/jkcup8/","img":"th/29.jpg"},{"c":"event","k":"試合用タイマー","n":"マルチボール用タイマー","d":"試合時間とセット時間の2つを同時に計る、マルチボール用のタイマー。","u":"https://kobudodge51.github.io/multiball-timer/","img":"th/30.jpg"},{"c":"event","k":"ルール確認アプリ","n":"ドッジボール競技規則 確認アプリ","d":"公式ルールをページをめくって読める電子書籍版。検索と○×問題集が付いています。","u":"","img":""},{"c":"event","k":"試合分析","n":"ドッジボール試合分析アプリ","d":"試合のプレーを記録して、数字で振り返るための分析画面。","u":"","img":""},{"c":"event","k":"座席表","n":"大会の座席表","d":"大会当日にチームの席がすぐ分かる座席表。","u":"","img":""},{"c":"game","k":"チーム育成RPG","n":"DODGE QUEST","d":"小学生ドッジボールチームを育てるスマホRPG。16タイプ診断のキャラクターが試合の展開を左右します。","u":"https://www.dodge-quest-hikari.com/","img":"th/34.jpg"},{"c":"game","k":"選手育成サクセス","n":"DODGE SUCCESS","d":"選手1人を練習とイベントで成長させ、全国優勝を目指すゲーム。経験点を割り振って能力を伸ばします。","u":"https://dodge-success.vercel.app","img":"th/35.jpg"},{"c":"game","k":"すごろく×クラブ経営","n":"DODGEBALL BOARD","d":"すごろくを進めながら小学生クラブを経営する、スマホ縦画面のゲーム。","u":"","img":""},{"c":"game","k":"無料Web診断","n":"DODGE ATTACK 16 TYPES","d":"40問に答えると、攻撃時の考え方が16タイプで分かる診断。全国の結果を集計する管理画面付きです。","u":"https://dodge-attack-16-types.vercel.app","img":"th/37.jpg"},{"c":"game","k":"地域の仮想世界","n":"夜空まち","d":"商店街の町おこしに集まるボランティアのための、スマホで見られる仮想の街。","u":"","img":""}];</script>
 <script>
-const CATS = {site:"Webサイト", app:"アプリ・システム", event:"大会・競技", game:"ゲーム・診断"};
-const W = [
- {"c": "site", "k": "競技団体の公式サイト", "n": "岐阜県ドッジボール協会 HPリニューアル", "d": "登録チームの紹介と年間の大会予定をまとめた、県協会の公式サイトを作り直しました。", "l": [["サイトを見る", "https://gifu-dodgeball-hp.vercel.app"]]},
- {"c": "site", "k": "全国ポータル", "n": "DODGE PORTAL", "d": "全国の大会予定、協会リンク、コラム、掲示板を集めるポータルサイト。夜のアリーナがテーマです。", "l": [["サイトを見る", "https://dodge-portal.vercel.app"]]},
- {"c": "site", "k": "選手の特設サイト", "n": "中村光一 No.11 特設サイト", "d": "ドッジボール日本代表選手の紹介とスポンサー紹介のページ。実績、写真、活動記録を掲載しています。", "l": [["サイトを見る", "https://koichi-nakamura-11-japan2026.vercel.app/"]]},
- {"c": "site", "k": "保険代理店のHP", "n": "ひかりパートナーズ", "d": "保険代理店ひかりパートナーズのホームページ。取り扱う保険と相談の流れを紹介しています。", "l": []},
- {"c": "site", "k": "美容院のWebページ", "n": "岐阜の美容院", "d": "Instagramの雰囲気に合わせて作った美容院のページ。検索やGoogleマップでの見つかりやすさも考えています。", "l": []},
- {"c": "site", "k": "接骨院のHP", "n": "笠松町の接骨院", "d": "施術内容、料金、アクセスを1ページにまとめた接骨院のホームページ。", "l": []},
- {"c": "site", "k": "新規開業のHP", "n": "大垣市の接骨院", "d": "新しく開業する接骨院のホームページ。予約ページを埋め込む前提で作っています。", "l": []},
- {"c": "site", "k": "サロンの見本サイト", "n": "リラクゼーションサロン", "d": "個人サロンへの提案用に作った、紹介ページと予約の見本。", "l": []},
- {"c": "site", "k": "教室の体験案内", "n": "学習教室の体験ページ", "d": "子ども向け教室の体験申し込みページと、曜日ごとの空き状況を見られる画面。", "l": []},
- {"c": "site", "k": "飲食店の紹介ページ", "n": "岐阜駅前の居酒屋", "d": "集客支援の一環で作った、居酒屋の紹介ページ。", "l": []},
- {"c": "site", "k": "商品紹介ページ", "n": "スポーツ向けマッサージオイル", "d": "スポーツで疲れた身体に向けた2種類のオイルを、高級ホテルのような雰囲気で紹介するページ。", "l": []},
- {"c": "site", "k": "競技の入口ページ", "n": "はじめてのドッジボール", "d": "はじめての人に競技の魅力を伝え、近くのチームと大会へ案内するページ。", "l": []},
- {"c": "app", "k": "予約管理システム", "n": "サロン向け予約管理システム", "d": "24時間ネット予約から、予約・来店管理、顧客リスト、売上の確認までひとつにまとめた予約システム。", "l": [["見本を見る", "https://yoyakukanri-mihon-page.vercel.app"], ["特設ページ", "booking-app.html"]]},
- {"c": "app", "k": "予約管理システム", "n": "接骨院の予約管理システム", "d": "空き枠がひと目で分かる予約画面と、院長がPCとスマホで予約を管理できる画面。", "l": []},
- {"c": "app", "k": "チーム連絡アプリ", "n": "ドッジボールチーム連絡アプリ", "d": "予定、出欠、連絡、送迎をまとめるアプリ。チームカラーとロゴに合わせて、複数のチームに仕立てています。", "l": [], "img": "team-app.png"},
- {"c": "app", "k": "勤怠管理システム", "n": "運送会社の勤怠管理システム", "d": "ドライバーの拘束時間・運転時間・休憩を記録し、月ごとの勤怠をまとめる運送業向けのシステム。", "l": []},
- {"c": "app", "k": "仮の運営パターン", "n": "解体業 社内連絡アプリ", "d": "現場で使う連絡とスケジュール管理のアプリ。サンプルデータで動く運営パターンの例です。", "l": []},
- {"c": "app", "k": "仮の運営パターン", "n": "サウナ施設の管理システム", "d": "シフト、給与、経費、在庫を管理するシステム。名前と数字はすべて架空の運営パターンの例です。", "l": []},
- {"c": "event", "k": "公式グッズ販売", "n": "HIMARAYA CUP 2026 グッズ販売", "d": "チーム単位の注文、確認メール、入金管理、帳票のPDF出力までできる大会グッズの販売サイト。", "l": [["サイトを見る", "https://himarayacup2026.vercel.app/"]]},
- {"c": "event", "k": "大会速報", "n": "第13回 全日本女子総合選手権 速報", "d": "全国大会の試合結果と順位を、その場でスマホから見られる速報ページ。", "l": [["速報を見る", "https://13th-zenjo-shiga.vercel.app/"]]},
- {"c": "event", "k": "大会速報", "n": "世界ドッジボール選手権 BANGKOK 2026 速報", "d": "世界大会の対戦表・リーグ・トーナメントを、国旗つきで見られる速報ページ。", "l": [["速報を見る", "https://dodge-taikaisokuhou-wdc2026-bangkok.vercel.app/"]]},
- {"c": "app", "k": "遠征ガイド", "n": "世界選手権 遠征ガイドアプリ", "d": "日本代表男子チームで、世界選手権のバンコク遠征中に使っていた日程・会場・連絡のガイドアプリ。", "img": "wdc-guide.png", "l": []},
- {"c": "event", "k": "大会速報", "n": "第12回 全日本女子総合選手権 速報", "d": "全国大会の試合結果を、その場でスマホから見られる速報ページ。", "l": [["速報を見る", "https://kobudodge51.github.io/zennihon-joshi12/"]]},
- {"c": "event", "k": "大会速報", "n": "頂上決戦2026 速報", "d": "大会当日の試合結果を、その場でスマホから見られる速報ページ。", "l": [["速報を見る", "https://kobudodge51.github.io/choujou2026/"]]},
- {"c": "event", "k": "大会速報", "n": "第19回 霞渓杯 速報", "d": "県内大会の試合結果を、当日その場でスマホから見られる速報ページ。", "l": [["速報を見る", "https://dodge-taikaisokuhou-kakei2026.vercel.app"]]},
- {"c": "event", "k": "大会速報", "n": "関ケ原合戦2026 速報", "d": "対抗戦形式の大会結果とポイントを、当日その場でスマホから見られる速報ページ。", "l": [["速報を見る", "https://dodge-taikaisokuhou-sekigahara2026.vercel.app/"]]},
- {"c": "event", "k": "大会速報", "n": "ドッジボール大会速報 試作", "d": "速報サイトの仕組みを試すために作り、仲間内の大会で実際に使った試作版。", "l": []},
- {"c": "event", "k": "大会速報", "n": "ぴょこたんカップ2026 速報", "d": "県内大会の試合結果を、その場でスマホから見られる速報ページ。", "l": [["速報を見る", "https://kobudodge51.github.io/pyoko2026/"]]},
- {"c": "event", "k": "大会速報", "n": "Re:RISE CUP 2026 速報", "d": "U-15部門の大会結果を、当日その場でスマホから見られる速報ページ。実際の大会で運用しました。", "l": [["速報を見る", "https://kobudodge51.github.io/rerise2026/"]]},
- {"c": "event", "k": "大会速報", "n": "第8回 JK杯 速報（バレーボール）", "d": "対戦表、リーグ表、トーナメント表と結果を、参加者がスマホで見られるページ。", "l": [["速報を見る", "https://kobudodge51.github.io/jkcup8/"]]},
- {"c": "event", "k": "試合用タイマー", "n": "マルチボール用タイマー", "d": "試合時間とセット時間の2つを同時に計る、マルチボール用のタイマー。", "l": [["タイマーを使う", "https://kobudodge51.github.io/multiball-timer/"]]},
- {"c": "event", "k": "ルール確認アプリ", "n": "ドッジボール競技規則 確認アプリ", "d": "公式ルールをページをめくって読める電子書籍版。検索と○×問題集が付いています。", "l": []},
- {"c": "event", "k": "試合分析", "n": "ドッジボール試合分析アプリ", "d": "試合のプレーを記録して、数字で振り返るための分析画面。", "l": []},
- {"c": "event", "k": "座席表", "n": "大会の座席表", "d": "大会当日にチームの席がすぐ分かる座席表。", "l": []},
- {"c": "game", "k": "チーム育成RPG", "n": "DODGE QUEST", "d": "小学生ドッジボールチームを育てるスマホRPG。16タイプ診断のキャラクターが試合の展開を左右します。", "l": [["遊んでみる", "https://www.dodge-quest-hikari.com/"]]},
- {"c": "game", "k": "選手育成サクセス", "n": "DODGE SUCCESS", "d": "選手1人を練習とイベントで成長させ、全国優勝を目指すゲーム。経験点を割り振って能力を伸ばします。", "l": [["遊んでみる", "https://dodge-success.vercel.app"]]},
- {"c": "game", "k": "すごろく×クラブ経営", "n": "DODGEBALL BOARD", "d": "すごろくを進めながら小学生クラブを経営する、スマホ縦画面のゲーム。", "l": []},
- {"c": "game", "k": "無料Web診断", "n": "DODGE ATTACK 16 TYPES", "d": "40問に答えると、攻撃時の考え方が16タイプで分かる診断。全国の結果を集計する管理画面付きです。", "l": [["診断してみる", "https://dodge-attack-16-types.vercel.app"]]},
- {"c": "game", "k": "地域の仮想世界", "n": "夜空まち", "d": "商店街の町おこしに集まるボランティアのための、スマホで見られる仮想の街。", "l": []}
-];
-const ORDER = Object.keys(CATS);
-const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const count = c => W.filter(w=>w.c===c).length;
-document.getElementById("grand2").textContent = W.length;
-(function(){const g=document.getElementById("grand"),n=W.length;if(matchMedia("(prefers-reduced-motion: reduce)").matches){g.textContent=n;return;}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);g.textContent=Math.round(n*e);if(k<1)requestAnimationFrame(f);})(t0);})();
-const stats = document.getElementById("stats"), bar = document.getElementById("bar"), grid = document.getElementById("grid");
-stats.innerHTML = ORDER.map(c=>`<button type="button" data-k="${c}"><b>${count(c)}</b><span>${CATS[c]}</span></button>`).join("");
-let cur = "all";
-function draw(){
-  bar.innerHTML = [["all","すべて",W.length],...ORDER.map(k=>[k,CATS[k],count(k)])].map(([k,v,n])=>`<button class="pill" type="button" id="chip-${k}" data-k="${k}" aria-pressed="${k===cur}">${v}<i>${n}</i></button>`).join("");
-  const list = (cur==="all" ? W : W.filter(w=>w.c===cur)).slice().sort((a,b)=>(b.l.length>0)-(a.l.length>0) || ORDER.indexOf(a.c)-ORDER.indexOf(b.c));
-  grid.innerHTML = list.map(w=>{
-    const u = w.l.length ? w.l[0][1] : "";
-    const shot = (u||w.img) ? `<img src="${w.img||"https://s0.wp.com/mshots/v1/"+encodeURIComponent(u)+"?w=640&h=400"}" alt="${esc(w.n)}のトップページ" loading="lazy" width="640" height="400" onerror="this.remove()">` : "";
-    const thumb = `<${u?`a href="${u}" target="_blank" rel="noopener" tabindex="-1"`:"div"} class="thumb c-${w.c}"><span class="ph"><b>${esc(w.n)}</b><small>${esc(w.k)}</small></span>${shot}</${u?"a":"div"}>`;
-    return `<article class="work ${u?"on":"off"}">${thumb}<div class="body"><span class="kind">${esc(w.k)}</span><h3 class="name">${esc(w.n)}</h3><p>${esc(w.d)}</p><div class="links">${u?w.l.map(([t,h])=>`<a class="btn" href="${h}" target="_blank" rel="noopener">${t} →</a>`).join(""):`<span class="only">紹介のみ</span>`}</div></div></article>`;
-  }).join("");
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS={all:'すべて',site:'Webサイト',app:'アプリ・システム',event:'大会・競技',game:'ゲーム・診断'};
+const cnt=c=>W.filter(w=>w.c===c).length;
+const tops=W.filter(w=>w.img&&w.img.startsWith('th/')).map(w=>w.img);
+$('stat').innerHTML=`<span class="tot">これまでの制作実績 合計<b>${W.length}</b>作品</span>`+['site','app','event','game'].map(c=>`<span>${CATS[c]}<b>${cnt(c)}</b></span>`).join('');
+const cols=[...$('wall').children];
+cols.forEach((c,ci)=>{const set=tops.filter((_,i)=>i%3===ci);const all=[...set,...set,...set,...set];c.innerHTML=all.map(s=>`<img src="${s}" alt="">`).join('')});
+$('mosaic').innerHTML=tops.slice(0,9).map(s=>`<img src="${s}" alt="制作したサイトのトップ画面" loading="lazy">`).join('');
+$('mk').innerHTML=[
+['ic-site','お店・団体のホームページ','接骨院、美容院、サロン、競技団体のサイト。'],
+['ic-booking','予約と空き状況の管理','空き枠が分かる予約画面と管理画面。'],
+['ic-team','チーム・社内の連絡アプリ','予定、出欠、連絡をひとつに。'],
+['ic-event','大会の速報と運営ツール','速報、グッズ販売、タイマー、ルール確認。'],
+['ic-game','スマホで遊べるゲーム','育成RPG、サクセス、すごろく。'],
+['ic-quiz','Web診断と集計','診断と、回答を集計する管理画面。']
+].map(([ic,t,d])=>`<li><img src="icons/${ic}.png" alt=""><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+const P=[['team-app-pick.png','ドッジボールチーム連絡アプリ','予定・出欠・連絡・送迎をひとつに。チームごとに仕立てます。','https://hikari-portfolio-wine.vercel.app/team-app.html'],
+['bk/booking-pick.jpg','サロン向け予約管理システム','24時間ネット予約から顧客管理、売上の確認まで。','https://hikari-portfolio-wine.vercel.app/booking-app.html'],
+['sk/sokuhou-pick.jpg','ドッジボール大会速報サイト','本部で入れた結果が、その場でみんなのスマホへ。','https://hikari-portfolio-wine.vercel.app/sokuhou.html']];
+const rail=$('rail');
+rail.innerHTML=P.map(([i,t,d,u])=>`<div class="card"><div class="ph"><img src="${i}" alt="${t}の画面" loading="lazy"></div><h3>${t}</h3><p>${d}</p><a href="${u}">特設ページを見る →</a></div>`).join('');
+const cards=[...rail.children];let cur=0;cards[0].classList.add('cur');
+const go=n=>{cur=(n+cards.length)%cards.length;cards[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+const railObs=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('cur',e.intersectionRatio>.6)),{root:rail,threshold:[.6]});
+cards.forEach(c=>railObs.observe(c));
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+rail.addEventListener('scroll',()=>{const m=rail.scrollLeft+rail.clientWidth/2;cur=cards.reduce((b,c,i)=>Math.abs(c.offsetLeft+c.offsetWidth/2-m)<Math.abs(cards[b].offsetLeft+cards[b].offsetWidth/2-m)?i:b,0)},{passive:true});
+let sel='all';
+const draw=()=>{const L=W.filter(w=>sel==='all'||w.c===sel);
+$('tab').innerHTML=Object.entries(CATS).map(([k,v])=>`<li><button class="${k===sel?'sel':''}" data-k="${k}">${v}</button></li>`).join('');
+$('list').innerHTML=L.map(w=>{const th=`<div class="th"><span>${esc(w.n)}</span>${w.img?`<img src="${esc(w.img)}" alt="${esc(w.n)}のトップ画面" loading="lazy" onerror="this.remove()">`:''}</div>`;
+const meta=`<div class="meta"><b>${esc(w.n)}<small>${esc(w.k)}</small></b>${w.u?'<span class="go">見る</span>':'<span class="only">紹介のみ</span>'}</div><p class="d">${esc(w.d)}</p>`;
+return w.u?`<a class="w" data-c="${w.c}" href="${esc(w.u)}">${th}${meta}</a>`:`<div class="w" data-c="${w.c}">${th}${meta}</div>`}).join('')};
+$('tab').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=b.dataset.k;draw()}});draw();
+const G=["feat/f-home.jpg","sk/s-result.jpg","bk/m-book.jpg","feat/f-cal.jpg","sk/o-kakei.jpg","bk/m-list.jpg","feat/f-msg.jpg","sk/s-league.jpg","bk/m-cust.jpg","feat/f-mem.jpg","sk/s-tour.jpg","bk/m-sales.jpg","sk/o-rerise.jpg","feat/f-news.jpg"];
+$('track').innerHTML=[...G,...G].map(g=>`<img src="${g}" alt="" loading="lazy">`).join('');
+const ivObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('fire');ivObs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.iv').forEach(el=>ivObs.observe(el));
+const hd=$('hd');addEventListener('scroll',()=>hd.classList.toggle('on',scrollY>80),{passive:true});
 }
-bar.addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;cur=b.dataset.k;draw();document.getElementById("chip-"+cur).focus();});
-stats.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;draw();document.getElementById("works").scrollIntoView();});
-draw();
-(function(){const bs=[...stats.querySelectorAll("b")];if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const to=bs.map(b=>+b.textContent);const t0=performance.now();bs.forEach(b=>b.textContent="0");(function f(n){const k=Math.min(1,(n-t0)/900),e=1-Math.pow(1-k,3);bs.forEach((b,i)=>b.textContent=Math.round(to[i]*e));if(k<1)requestAnimationFrame(f);})(t0);})();
 </script>
-
 </body>
 </html>
