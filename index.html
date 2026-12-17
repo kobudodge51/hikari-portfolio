@@ -90,8 +90,9 @@ header .cta::after{content:"";width:24px;height:1px;background:#111}
 .stat{border-bottom:1px solid var(--line)}
 .stat .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 22px;padding-block:12px;font-size:12px;color:var(--sub)}
 .stat b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;color:var(--ink);margin:0 3px;line-height:1}
+.stat i{font-style:normal}.stat .sh{display:none}
 .stat .tot{color:var(--ink);padding-right:22px;border-right:1px solid var(--line)}
-@media(max-width:600px){.stat .tot{width:100%;text-align:center;border:0;padding:0}.stat .wrap{gap:2px 14px}}
+@media(max-width:600px){.stat .wrap{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:2px 12px;font-size:10.5px;white-space:nowrap}.stat .tot{grid-column:1/-1;text-align:center;border:0;padding:0;font-size:12px}.stat b{font-size:18px;margin:0 2px}.stat .lg{display:none}.stat .sh{display:inline}}
 </style>
 <section class="stat" aria-label="制作実績の数"><div class="wrap" id="stat"></div></section>
 
@@ -131,22 +132,22 @@ header .cta::after{content:"";width:24px;height:1px;background:#111}
 
 <style>
 .pick{background:var(--iv)}
-.pick .rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px calc(50% - 330px) 8px;scrollbar-width:none}
+.pick{padding:40px 0 34px}.pick .rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px calc(50% - 270px) 4px;scrollbar-width:none}
 .pick .rail::-webkit-scrollbar{display:none}
-.pick .card{flex:0 0 660px;scroll-snap-align:center;transition:opacity .5s}
+.pick .card{flex:0 0 540px;scroll-snap-align:center;transition:opacity .5s}
 .pick .card:not(.cur){opacity:.4}
-.pick .card .ph{aspect-ratio:16/10;display:grid;place-items:center;padding:12px}
-.pick .card img{max-height:100%;object-fit:contain}
-.pick .card h3{font-family:"Noto Serif JP",serif;font-size:15px;font-weight:500;margin-top:10px;padding-left:10px;border-left:3px solid var(--k)}
-.pick .card p{font-size:12px;color:var(--sub);margin-top:2px}
-.pick .card a{display:inline-block;margin-top:6px;font-size:12px;border-bottom:1px solid var(--k);padding-bottom:2px}
+.pick .card .ph{aspect-ratio:2/1;display:grid;place-items:center;padding:8px}
+.pick .card .ph{overflow:hidden}.pick .card .ph img{width:100%;height:100%;object-fit:contain}
+.pick .card h3{font-family:"Noto Serif JP",serif;font-size:14px;font-weight:500;margin-top:8px;padding-left:10px;border-left:3px solid var(--k)}
+.pick .card p{font-size:11.5px;color:var(--sub);margin-top:1px}
+.pick .card a{display:inline-block;margin-top:3px;font-size:12px;border-bottom:1px solid var(--k);padding-bottom:2px}
 .pick .card:nth-child(1){--k:#c9a24a}.pick .card:nth-child(1) .ph{background:radial-gradient(70% 80% at 80% 10%,rgba(201,162,74,.35),transparent 60%),#0b0b0b}
 .pick .card:nth-child(2){--k:#b76e79}.pick .card:nth-child(2) .ph{background:linear-gradient(140deg,#f6e3dc,#d9a3a0 60%,#8c4a5a)}
 .pick .card:nth-child(3){--k:#e0b000}.pick .card:nth-child(3) .ph{background:radial-gradient(60% 70% at 85% 10%,rgba(255,210,63,.35),transparent 60%),linear-gradient(160deg,#1c2a63,#0b1230)}
-.arrows{display:flex;justify-content:center;gap:12px;margin-top:12px}
-.arrows button{width:44px;height:44px;border:1px solid var(--gd);background:none;color:var(--gd);font-size:16px;cursor:pointer}
+.arrows{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.arrows button{width:40px;height:40px;border:1px solid var(--gd);background:none;color:var(--gd);font-size:16px;cursor:pointer}
 .arrows button:hover{background:var(--gd);color:#111}
-@media(max-width:860px){.pick .rail{padding:20px 8% 8px;gap:12px}.pick .card{flex-basis:84%}}
+@media(max-width:860px){.pick .rail{padding:16px 8% 4px;gap:12px}.pick .card{flex-basis:84%}.pick .card p{display:none}}
 </style>
 <section class="sec pick" id="pickup">
 <h2 class="iv"><span class="en">Pick up</span><span class="serif">おすすめの制作</span></h2>
@@ -238,9 +239,9 @@ footer{background:#111;color:#77746e;text-align:center;font-size:11px;padding:0 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CATS={all:'すべて',site:'Webサイト',app:'アプリ・システム',event:'大会・競技',game:'ゲーム・診断'};
-const cnt=c=>W.filter(w=>w.c===c).length;
+const cnt=c=>W.filter(w=>w.c===c).length;const SH={site:'Web',app:'アプリ',event:'大会',game:'ゲーム'};
 const tops=W.filter(w=>w.img&&w.img.startsWith('th/')).map(w=>w.img);
-$('stat').innerHTML=`<span class="tot">これまでの制作実績 合計<b>${W.length}</b>作品</span>`+['site','app','event','game'].map(c=>`<span>${CATS[c]}<b>${cnt(c)}</b></span>`).join('');
+$('stat').innerHTML=`<span class="tot">これまでの制作実績 合計<b>${W.length}</b>作品</span>`+['site','app','event','game'].map(c=>`<span><i class="lg">${CATS[c]}</i><i class="sh">${SH[c]}</i><b>${cnt(c)}</b></span>`).join('');
 const cols=[...$('wall').children];
 cols.forEach((c,ci)=>{const set=tops.filter((_,i)=>i%3===ci);const all=[...set,...set,...set,...set];c.innerHTML=all.map(s=>`<img src="${s}" alt="">`).join('')});
 $('mosaic').innerHTML=tops.slice(0,9).map(s=>`<img src="${s}" alt="制作したサイトのトップ画面" loading="lazy">`).join('');
@@ -264,7 +265,7 @@ cards.forEach(c=>railObs.observe(c));
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 rail.addEventListener('scroll',()=>{const m=rail.scrollLeft+rail.clientWidth/2;cur=cards.reduce((b,c,i)=>Math.abs(c.offsetLeft+c.offsetWidth/2-m)<Math.abs(cards[b].offsetLeft+cards[b].offsetWidth/2-m)?i:b,0)},{passive:true});
 let sel='all';
-const draw=()=>{const L=W.filter(w=>sel==='all'||w.c===sel);
+const draw=()=>{const L=W.filter(w=>sel==='all'||w.c===sel).map((w,i)=>[w,i]).sort((a,b)=>(!!b[0].img-!!a[0].img)||(a[1]-b[1])).map(x=>x[0]);
 $('tab').innerHTML=Object.entries(CATS).map(([k,v])=>`<li><button class="${k===sel?'sel':''}" data-k="${k}">${v}</button></li>`).join('');
 $('list').innerHTML=L.map(w=>{const th=`<div class="th"><span>${esc(w.n)}</span>${w.img?`<img src="${esc(w.img)}" alt="${esc(w.n)}のトップ画面" loading="lazy" onerror="this.remove()">`:''}</div>`;
 const meta=`<div class="meta"><b>${esc(w.n)}<small>${esc(w.k)}</small></b>${w.u?'<span class="go">見る</span>':'<span class="only">紹介のみ</span>'}</div><p class="d">${esc(w.d)}</p>`;
