@@ -12,12 +12,12 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f0ec);--sub:light-dark(#666,#a9a6a0);--line:light-dark(#ddd,#333);--alt:light-dark(#f5f4f1,#1a1a1a);--band:light-dark(rgba(255,255,255,.9),rgba(17,17,17,.82))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.9 "Noto Sans JP","Yu Gothic",sans-serif;letter-spacing:.04em;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.6 "Noto Sans JP","Yu Gothic",sans-serif;letter-spacing:.04em;overflow-x:clip}
 h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .serif{font-family:"Noto Serif JP",serif}.en{font-family:"Cormorant Garamond",serif;font-weight:400}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.sec{padding:96px 0}.sec h2{text-align:center}.sec h2 .en{display:block;font-size:46px;line-height:1.1}.sec h2 .serif{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-top:10px}
-.sec h2::after{content:"";display:block;width:1px;height:40px;background:var(--ink);margin:22px auto 0}
+.sec{padding:64px 0}.sec h2{text-align:center}.sec h2 .en{display:block;font-size:36px;line-height:1.1}.sec h2 .serif{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:6px}
+.sec h2::after{content:"";display:block;width:1px;height:28px;background:var(--ink);margin:14px auto 0}
 .iv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}.iv.fire{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.iv{opacity:1;transform:none}}
 </style>
@@ -33,8 +33,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:c
 header.on{color:var(--ink);background:var(--band);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 header .logo{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:.25em}
 header .logo img{height:30px}
-header nav{margin-left:auto;display:flex;gap:26px;font-size:13px}
-header .cta{background:#111;color:#fff;padding:10px 22px;font-size:13px;display:flex;gap:14px;align-items:center}
+header nav{margin-left:auto;display:flex;gap:22px;font-size:12px}
+header .cta{background:#111;color:#fff;padding:8px 18px;font-size:12px;display:flex;gap:14px;align-items:center}
 header .cta::after{content:"";width:28px;height:1px;background:#fff}
 @media(max-width:860px){header nav{display:none}header .cta{margin-left:auto;padding:8px 14px}}
 </style>
@@ -51,9 +51,9 @@ header .cta::after{content:"";width:28px;height:1px;background:#fff}
 .hero .sl.on img{animation:zoom 10s linear forwards}
 @keyframes zoom{from{transform:scale(1.07)}to{transform:scale(1)}}
 .hero .copy{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:2;display:grid;gap:14px;padding-left:24px}
-.hero .copy span{background:var(--band);color:var(--ink);padding:6px 18px;width:fit-content;font-size:clamp(22px,3.4vw,40px);line-height:1.5;font-weight:500}
-.hero .copy p{background:var(--band);color:var(--ink);padding:14px 18px;max-width:440px;font-size:13px;line-height:2}
-.hero .copy a{background:#111;color:#fff;width:fit-content;padding:14px 26px;font-size:14px;display:flex;gap:16px;align-items:center;margin-top:6px}
+.hero .copy span{background:var(--band);color:var(--ink);padding:6px 18px;width:fit-content;font-size:clamp(19px,2.8vw,32px);line-height:1.35;font-weight:500}
+.hero .copy p{background:var(--band);color:var(--ink);padding:14px 18px;max-width:420px;font-size:12px;line-height:1.7}
+.hero .copy a{background:#111;color:#fff;width:fit-content;padding:12px 22px;font-size:13px;display:flex;gap:14px;align-items:center;margin-top:6px}
 .hero .copy a::after{content:"";width:34px;height:1px;background:#fff}
 .dots{position:absolute;right:24px;bottom:24px;z-index:2;display:flex;gap:10px}
 .dots i{width:28px;height:2px;background:#fff;opacity:.35;transition:opacity .4s}.dots i.on{opacity:1}
@@ -71,12 +71,12 @@ header .cta::after{content:"";width:28px;height:1px;background:#fff}
 </section>
 
 <style>
-.concept .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:56px}
-.concept h3{font-size:clamp(22px,2.6vw,30px);font-weight:500;line-height:1.7}
-.concept .txt p{color:var(--sub);margin-top:22px}
+.concept .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:36px}
+.concept h3{font-size:clamp(19px,2.2vw,25px);font-weight:500;line-height:1.5}
+.concept .txt p{color:var(--sub);margin-top:14px;font-size:13px}
 .nums{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.nums div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 22px}
-.nums b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:54px;line-height:1}
+.nums div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 18px}
+.nums b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:42px;line-height:1}
 .nums span{font-size:12px;color:var(--sub)}
 @media(max-width:860px){.concept .wrap{grid-template-columns:1fr;gap:36px}}
 </style>
@@ -90,10 +90,10 @@ header .cta::after{content:"";width:28px;height:1px;background:#fff}
 
 
 <style>
-.gal{overflow:hidden;padding:0 0 96px;background:var(--bg)}
+.gal{overflow:hidden;padding:0 0 64px;background:var(--bg)}
 .gal .track{display:flex;gap:18px;width:max-content;animation:flow 60s linear infinite}
 .gal:hover .track{animation-play-state:paused}
-.gal img{height:300px;width:auto;box-shadow:0 18px 30px -20px rgba(0,0,0,.5)}
+.gal img{height:240px;width:auto;box-shadow:0 18px 30px -20px rgba(0,0,0,.5)}
 .gal p{text-align:center;font-size:12px;color:var(--sub);margin-top:18px}
 @keyframes flow{to{transform:translateX(-50%)}}
 @media(max-width:860px){.gal img{height:220px}}
@@ -102,14 +102,14 @@ header .cta::after{content:"";width:28px;height:1px;background:#fff}
 
 <style>
 .points{background:var(--alt)}
-.pts{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.pts li{background:var(--bg);padding:34px 28px;opacity:0;transform:translateY(40px);transition:all .8s ease}
+.pts{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.pts li{background:var(--bg);padding:22px 22px;opacity:0;transform:translateY(40px);transition:all .8s ease}
 .pts.fire li{opacity:1;transform:none}
 .pts li:nth-child(2){transition-delay:.1s}.pts li:nth-child(3){transition-delay:.2s}.pts li:nth-child(4){transition-delay:.3s}.pts li:nth-child(5){transition-delay:.4s}.pts li:nth-child(6){transition-delay:.5s}
-.pts .top{display:flex;align-items:center;gap:16px}.pts .top img{width:64px;height:64px}
-.pts .en{font-size:26px;color:var(--sub);line-height:1}
-.pts h3{font-size:18px;font-weight:500;margin:14px 0 8px}
-.pts p{font-size:13px;color:var(--sub);line-height:1.9}
+.pts .top{display:flex;align-items:center;gap:16px}.pts .top img{width:50px;height:50px}
+.pts .en{font-size:21px;color:var(--sub);line-height:1}
+.pts h3{font-size:15px;font-weight:500;margin:10px 0 4px}
+.pts p{font-size:12px;color:var(--sub);line-height:1.6}
 @media(max-width:860px){.pts{grid-template-columns:1fr}}
 </style>
 <section class="sec points">
@@ -118,14 +118,14 @@ header .cta::after{content:"";width:28px;height:1px;background:#fff}
 </section>
 
 <style>
-.pick .rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px calc(50% - 360px) 10px;scrollbar-width:none}
+.pick .rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px calc(50% - 360px) 10px;scrollbar-width:none}
 .pick .rail::-webkit-scrollbar{display:none}
 .pick .card{flex:0 0 720px;scroll-snap-align:center;transition:opacity .5s}
 .pick .card:not(.cur){opacity:.4}
 .pick .card .ph{background:#0b0b0b;aspect-ratio:16/10;display:grid;place-items:center;padding:14px}
 .pick .card img{max-height:100%;object-fit:contain}
-.pick .card h3{font-size:20px;font-weight:500;margin-top:18px}
-.pick .card p{font-size:13px;color:var(--sub)}
+.pick .card h3{font-size:16px;font-weight:500;margin-top:12px}
+.pick .card p{font-size:12px;color:var(--sub)}
 .pick .card a{display:inline-flex;gap:14px;align-items:center;margin-top:12px;font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:4px}
 .arrows{display:flex;justify-content:center;gap:16px;margin-top:20px}
 .arrows button{width:52px;height:52px;border:1px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer}
@@ -139,27 +139,27 @@ header .cta::after{content:"";width:28px;height:1px;background:#fff}
 </section>
 
 <style>
-.works .tab{display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin:48px 0 0;padding:0;list-style:none}
-.works .tab button{background:none;border:1px solid var(--line);color:var(--sub);padding:12px 22px;font:inherit;font-size:13px;cursor:pointer;margin:-1px 0 0 -1px;min-height:44px}
+.works .tab{display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin:28px 0 0;padding:0;list-style:none}
+.works .tab button{background:none;border:1px solid var(--line);color:var(--sub);padding:10px 18px;font:inherit;font-size:12px;cursor:pointer;margin:-1px 0 0 -1px;min-height:44px}
 .works .tab button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.list{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:36px 24px;animation:fadein .6s}
+.list{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px 20px;animation:fadein .6s}
 .list .w{display:block}
 .list .th{position:relative;aspect-ratio:16/10;overflow:hidden;background:#111;display:grid;place-items:center}
 .list .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s ease}
 .list a.w:hover .th img{transform:scale(1.06)}
-.list .th span{color:#f2f0ec;font-family:"Noto Serif JP",serif;font-size:15px;padding:0 18px;text-align:center;line-height:1.7}
+.list .th span{color:#f2f0ec;font-family:"Noto Serif JP",serif;font-size:13px;padding:0 14px;text-align:center;line-height:1.5}
 .list .th span::after{content:"";display:block;width:24px;height:1px;background:#f2f0ec;margin:12px auto 0;opacity:.6}
-.list .meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
-.list b{font-family:"Noto Serif JP",serif;font-weight:500;font-size:15px;line-height:1.6}
-.list small{display:block;font-size:11px;color:var(--sub);margin-top:6px}
+.list .meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:10px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.list b{font-family:"Noto Serif JP",serif;font-weight:500;font-size:13.5px;line-height:1.45}
+.list small{display:block;font-size:10.5px;color:var(--sub);margin-top:3px}
 .list .go{flex:none;font-size:11px;display:flex;gap:8px;align-items:center}
 .list a .go::after{content:"";width:22px;height:1px;background:var(--ink);transition:width .3s}
 .list a:hover .go::after{width:36px}
 .list .only{flex:none;color:var(--sub);font-size:11px}
-.list p.d{font-size:12px;color:var(--sub);line-height:1.8;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@media(max-width:600px){.list{grid-template-columns:1fr 1fr;gap:24px 12px}.list b{font-size:13px}.list p.d{display:none}.list .th span{font-size:12px;padding:0 8px}}
-.total{text-align:center;margin-top:14px;font-size:13px;color:var(--sub)}
-.total b{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--ink);font-weight:500;margin:0 4px}
+.list p.d{font-size:11.5px;color:var(--sub);line-height:1.6;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:600px){.list{grid-template-columns:1fr 1fr;gap:24px 12px}.list b{font-size:12px}.list p.d{display:none}.list .th span{font-size:12px;padding:0 8px}}
+.total{text-align:center;margin-top:8px;font-size:12px;color:var(--sub)}
+.total b{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--ink);font-weight:500;margin:0 4px}
 </style>
 <section class="sec works" id="works">
 <h2 class="iv"><span class="en">Works</span><span class="serif">これまでに作ったもの</span></h2>
@@ -174,8 +174,8 @@ header .cta::after{content:"";width:28px;height:1px;background:#fff}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;counter-reset:s}
 .steps div{padding:0 24px;border-left:1px solid var(--line);opacity:0;transform:translateY(30px);transition:all .8s ease}
 .steps.fire div{opacity:1;transform:none}.steps div:nth-child(2){transition-delay:.15s}.steps div:nth-child(3){transition-delay:.3s}.steps div:nth-child(4){transition-delay:.45s}
-.steps .sic{width:56px;height:56px;margin-bottom:14px}
-.steps .en{font-size:15px;color:var(--sub)}.steps h3{font-size:18px;font-weight:500;margin:6px 0}.steps p{font-size:13px;color:var(--sub)}
+.steps .sic{width:44px;height:44px;margin-bottom:8px}
+.steps .en{font-size:13px;color:var(--sub)}.steps h3{font-size:15px;font-weight:500;margin:2px 0 4px}.steps p{font-size:12px;color:var(--sub)}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr;gap:30px 0}}
 </style>
 <section class="sec flow" id="flow">
@@ -190,8 +190,8 @@ header .cta::after{content:"";width:28px;height:1px;background:#fff}
 <style>
 .contact{background:#111;color:#f2f0ec;text-align:center}
 .contact h2::after{background:#f2f0ec}.contact h2 .serif{color:#a9a6a0}
-.contact p{color:#a9a6a0;margin:36px 0 28px;font-size:14px}
-.contact a{display:inline-flex;gap:18px;align-items:center;border:1px solid #f2f0ec;padding:18px 40px;font-family:"Noto Serif JP",serif;transition:all .3s}
+.contact p{color:#a9a6a0;margin:24px 0 20px;font-size:13px}
+.contact a{display:inline-flex;gap:18px;align-items:center;border:1px solid #f2f0ec;padding:14px 32px;font-size:13px;font-family:"Noto Serif JP",serif;transition:all .3s}
 .contact a:hover{background:#f2f0ec;color:#111}
 footer{background:#111;color:#77746e;text-align:center;font-size:11px;padding:0 0 30px;letter-spacing:.2em}
 .note{font-size:11px;color:var(--sub);text-align:center;padding:10px}
